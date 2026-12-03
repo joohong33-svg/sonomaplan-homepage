@@ -1,5 +1,18 @@
 /* 원본 스타일 위에 덮어쓰는 사이트 맞춤 수정 */
 
+/* 화면에는 숨기고 검색엔진·스크린리더에만 보이는 텍스트 (페이지 h1) */
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
 /* FAQ 질문: 볼드 처리 */
 .faqItem .faqHeading .heading {
   font-weight: 700 !important;
