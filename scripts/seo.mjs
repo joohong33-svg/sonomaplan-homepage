@@ -31,7 +31,7 @@ const organization = {
   taxID: b.taxID,
   founder: { "@type": "Person", name: b.founder },
   foundingDate: b.foundingDate,
-  address: { "@type": "PostalAddress", ...b.address },
+  address: { "@type": "PostalAddress", ...Object.fromEntries(Object.entries(b.address).filter(([, v]) => v)) },
   areaServed: b.areaServed,
   priceRange: b.priceRange,
   sameAs: b.sameAs,
