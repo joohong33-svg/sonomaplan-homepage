@@ -267,3 +267,10 @@
   .inq-agree { padding: 8px 10px; }
   .inq-agree-row { gap: 6px; }
 }
+/* Contact 상단 문구: 모바일에서 '요.'만 다음 줄로 넘어가지 않게 화면 폭에 맞춰 글자 크기 조절 */
+@media (max-width: 767px) {
+  [data-block-id="69c0c57f0b3a309c3ac95c50"] p {
+    font-size: min(40px, calc((100vw - 36px) / 9.8)) !important;
+  }
+  [data-block-id="69c0c57f0b3a309c3ac95c50"] p span { white-space: nowrap; }
+}
