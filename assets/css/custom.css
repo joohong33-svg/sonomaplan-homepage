@@ -1,5 +1,10 @@
 /* 원본 스타일 위에 덮어쓰는 사이트 맞춤 수정 */
 
+/* FAQ 질문: 볼드 처리 */
+.faqItem .faqHeading .heading {
+  font-weight: 700 !important;
+}
+
 /* FAQ 답변: 줄 간격·문단 간격을 넓혀 가독성 개선 */
 .faqItem .DescriptionText {
   line-height: 1.75 !important;
