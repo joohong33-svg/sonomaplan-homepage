@@ -124,21 +124,57 @@
   if (document.readyState === "complete") initSwipers();
   else window.addEventListener("load", initSwipers);
 
-  /* ---------- 문의 폼: 서버가 없으므로 새로고침 대신 안내 ---------- */
+  /* ---------- 문의 폼: FormSubmit 으로 메일 전송 ---------- */
+  // 받는 주소. FormSubmit 인증 메일의 안내대로 무작위 별칭 문자열로 바꾸면 주소가 소스에 노출되지 않습니다.
+  var FORM_ENDPOINT = "https://formsubmit.co/ajax/jh_cha@sonoma.co.kr";
   document.querySelectorAll("form").forEach(function (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      if (form.dataset.sending) return;
       var missing = [].filter.call(form.querySelectorAll("[data-required='true']"), function (el) {
         return el.type === "checkbox" ? !el.checked : !String(el.value || "").trim();
       });
       if (missing.length) {
         var name = missing[0].getAttribute("data-inputname") || "필수 항목";
-        if (name === "username") name = "이름";
         alert((name === "개인정보수집동의" ? "개인정보 수집 및 이용에 동의" : name + " 항목을 입력") + "해 주세요.");
         if (missing[0].focus) missing[0].focus();
         return;
       }
-      alert("현재 온라인 문의 접수는 준비 중입니다.\n카카오톡 채널 또는 전화(051-751-2727)로 문의해 주세요.");
+      var val = function (n) { var el = form.querySelector("[name='" + n + "']"); return el ? String(el.value).trim() : ""; };
+      var phone = val("연락처");
+      if (phone.replace(/[^0-9]/g, "").length < 9) {
+        alert("연락처를 정확히 입력해 주세요.");
+        form.querySelector("[name='연락처']").focus();
+        return;
+      }
+      var btn = form.querySelector("button[type=submit]");
+      var label = btn ? btn.textContent : "";
+      form.dataset.sending = "1";
+      if (btn) { btn.disabled = true; btn.textContent = "보내는 중..."; }
+      fetch(FORM_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          "이름": val("이름"),
+          "연락처": phone,
+          "문의내용": val("문의내용"),
+          _subject: "[소노마플랜 홈페이지] 새 상담 문의 - " + val("이름"),
+          _template: "table",
+          _honey: val("_honey")
+        })
+      })
+        .then(function (r) { return r.json().then(function (d) { if (!r.ok || String(d.success) !== "true") throw d; }); })
+        .then(function () {
+          form.reset();
+          alert("문의가 접수되었습니다.\n확인 후 남겨주신 연락처로 빠르게 연락드리겠습니다.");
+        })
+        .catch(function () {
+          alert("전송 중 문제가 발생했습니다.\n잠시 후 다시 시도하시거나 전화(051-751-2727)로 문의해 주세요.");
+        })
+        .then(function () {
+          delete form.dataset.sending;
+          if (btn) { btn.disabled = false; btn.textContent = label; }
+        });
     });
   });
 

@@ -37,3 +37,12 @@
     line-height: 1.7 !important;
   }
 }
+
+/* 문의 폼: 개인정보 수집 안내 */
+.privacyNotice {
+  margin: 6px 0 0 !important;
+  font-size: 12px !important;
+  line-height: 1.6 !important;
+  color: #888 !important;
+  word-break: keep-all;
+}
