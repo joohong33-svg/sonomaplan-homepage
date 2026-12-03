@@ -1,0 +1,21 @@
+/* 원본 스타일 위에 덮어쓰는 사이트 맞춤 수정 */
+
+/* FAQ 답변: 줄 간격·문단 간격을 넓혀 가독성 개선 */
+.faqItem .DescriptionText {
+  line-height: 1.75 !important;
+  padding-top: 0 !important;
+  color: #444;
+  word-break: keep-all;
+}
+.faqItem .DescriptionText p {
+  line-height: inherit !important;
+  margin: 0 !important;
+}
+.faqItem .DescriptionText p + p {
+  margin-top: 0.9em !important;
+}
+@media (max-width: 767px) {
+  .faqItem .DescriptionText {
+    line-height: 1.7 !important;
+  }
+}
