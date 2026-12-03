@@ -7,4 +7,4 @@ Allow: /
 User-agent: Googlebot
 Allow: /
 
-Sitemap: https://joohong33-svg.github.io/sonomaplan-homepage/sitemap.xml
+Sitemap: https://sonomaplan.com/sitemap.xml
