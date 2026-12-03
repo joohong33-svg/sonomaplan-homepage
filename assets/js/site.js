@@ -105,6 +105,24 @@
   if (document.readyState === "complete") initSwipers();
   else window.addEventListener("load", initSwipers);
 
+  /* ---------- 문의 폼: 서버가 없으므로 새로고침 대신 안내 ---------- */
+  document.querySelectorAll("form").forEach(function (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var missing = [].filter.call(form.querySelectorAll("[data-required='true']"), function (el) {
+        return el.type === "checkbox" ? !el.checked : !String(el.value || "").trim();
+      });
+      if (missing.length) {
+        var name = missing[0].getAttribute("data-inputname") || "필수 항목";
+        if (name === "username") name = "이름";
+        alert((name === "개인정보수집동의" ? "개인정보 수집 및 이용에 동의" : name + " 항목을 입력") + "해 주세요.");
+        if (missing[0].focus) missing[0].focus();
+        return;
+      }
+      alert("현재 온라인 문의 접수는 준비 중입니다.\n카카오톡 채널 또는 전화(051-751-2727)로 문의해 주세요.");
+    });
+  });
+
   /* ---------- Videos: show poster, play on button click (as original) ---------- */
   document.querySelectorAll("video").forEach(function (v) {
     var wrap = v.parentElement;
