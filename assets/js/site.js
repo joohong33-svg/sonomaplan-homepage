@@ -38,7 +38,26 @@
   });
 
   /* ---------- Marquee (전광판) ---------- */
+  // 복제본(#marqueeClone)은 원본 바로 뒤에 이어 붙임. 두 줄이 같은 위치에서 겹치지 않게 한다.
+  function placeClones() {
+    document.querySelectorAll(".messagesbox").forEach(function (box) {
+      var list = box.querySelectorAll(".marquee");
+      for (var i = 1; i < list.length; i++) {
+        list[i].removeAttribute("data-m");
+        list[i].style.left = (list[i - 1].offsetLeft + list[i - 1].offsetWidth) + "px";
+      }
+    });
+  }
+  window.addEventListener("load", placeClones);
+  window.addEventListener("resize", placeClones);
+
   document.querySelectorAll(".marquee").forEach(function (mq) {
+    if (mq.previousElementSibling && mq.previousElementSibling.classList.contains("marquee")) {
+      // 복제본은 원본과 같은 transform만 따라감
+      var lead = mq.previousElementSibling;
+      (function follow() { mq.style.transform = lead.style.transform; requestAnimationFrame(follow); })();
+      return;
+    }
     var block = mq.closest("[data-property]");
     var cfg = {};
     try { cfg = JSON.parse(block.getAttribute("data-property")); } catch (e) {}
