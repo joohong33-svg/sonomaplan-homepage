@@ -74,7 +74,7 @@ function headBlock(page, $) {
       alternateName: cfg.siteNameEn, inLanguage: "ko-KR", publisher: { "@id": ORG_ID },
     });
   } else {
-    graph.push({ "@type": "LocalBusiness", "@id": ORG_ID, name: b.name, url: abs("/") });
+    graph.push(organization);
     graph.push({
       "@type": "BreadcrumbList",
       itemListElement: [
