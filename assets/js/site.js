@@ -143,7 +143,7 @@
       var val = function (n) { var el = form.querySelector("[name='" + n + "']"); return el ? String(el.value).trim() : ""; };
       var phone = val("연락처");
       if (phone.replace(/[^0-9]/g, "").length < 9) {
-        alert("연락처를 정확히 입력해 주세요.");
+        alert("휴대폰번호를 정확히 입력해 주세요.");
         form.querySelector("[name='연락처']").focus();
         return;
       }
