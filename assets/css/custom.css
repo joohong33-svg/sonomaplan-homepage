@@ -48,10 +48,10 @@
   --inq-line: #e9e5e7;
   --inq-sand: #f6f4f5;
   background: #fff;
-  padding: 0 40px 160px;
+  padding: 0 27px 160px;
 }
 .inq-title {
-  max-width: 1200px;
+  max-width: none;
   margin: 0 auto 48px;
   font-size: 48px;
   font-weight: 400;
@@ -64,18 +64,18 @@
 }
 .inq-section *, .inq-section *::before, .inq-section *::after { box-sizing: border-box; }
 .inq-wrap {
-  max-width: 1200px;
+  max-width: none;
   align-items: start !important;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 400px;
+  grid-template-columns: minmax(0, 1fr) 440px;
   gap: 32px;
   align-items: stretch;
 }
 .inq-left { min-width: 0; }
 .inq-map {
   position: relative;
-  height: 400px;
+  height: 480px;
   border-radius: 24px;
   overflow: hidden;
   border: 1px solid var(--inq-line);
@@ -239,10 +239,10 @@
 .inq-agree-detail b { margin-right: 4px; color: var(--inq-ink); font-weight: 700 !important; }
 .inq-agree-detail a { display: inline-block; margin-top: 4px; color: var(--inq-ink-soft); text-decoration: underline; text-underline-offset: 2px; }
 @media (max-width: 1023px) {
-  .inq-wrap { grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; }
+  .inq-wrap { grid-template-columns: minmax(0, 1fr) 380px; gap: 24px; }
 }
 @media (max-width: 767px) {
-  .inq-section { padding: 0 16px 100px; }
+  .inq-section { padding: 0 18px 100px; }
   .inq-wrap { grid-template-columns: 1fr; gap: 20px; }
   .inq-title { font-size: 32px; margin-bottom: 28px; }
   .inq-map { height: 300px; border-radius: 20px; }
@@ -252,4 +252,18 @@
 @media (max-width: 767px) {
   .inq-agree-label { gap: 8px; font-size: 13px; }
   .inq-agree-toggle { font-size: 11px; }
+}
+/* 문의 패널 제목·설명 */
+.inq-head { margin: 4px 0 20px; text-align: center; color: #fff; }
+.inq-head-title { margin: 0; font-size: 22px; font-weight: 800 !important; line-height: 1.35; letter-spacing: -0.02em; }
+.inq-head-desc { margin: 8px 0 0; font-size: 14px; line-height: 1.6; color: rgba(255, 255, 255, .7); word-break: keep-all; }
+@media (max-width: 767px) {
+  .inq-head { margin: 8px 0 16px; }
+  .inq-head-title { font-size: 20px; }
+}
+.inq-agree-label span { white-space: nowrap; }
+@media (max-width: 767px) {
+  .inq-card { padding: 16px; }
+  .inq-agree { padding: 8px 10px; }
+  .inq-agree-row { gap: 6px; }
 }
