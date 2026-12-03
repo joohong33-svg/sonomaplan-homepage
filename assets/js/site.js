@@ -124,6 +124,17 @@
   if (document.readyState === "complete") initSwipers();
   else window.addEventListener("load", initSwipers);
 
+  /* ---------- 개인정보 동의: 수집 내용 펼치기 ---------- */
+  document.querySelectorAll(".inq-agree-toggle").forEach(function (btn) {
+    var box = document.getElementById(btn.getAttribute("aria-controls"));
+    if (!box) return;
+    btn.addEventListener("click", function () {
+      var open = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", String(!open));
+      box.hidden = open;
+    });
+  });
+
   /* ---------- 문의 폼: FormSubmit 으로 메일 전송 ---------- */
   // 받는 주소. FormSubmit 인증 메일의 안내대로 무작위 별칭 문자열로 바꾸면 주소가 소스에 노출되지 않습니다.
   var FORM_ENDPOINT = "https://formsubmit.co/ajax/jh_cha@sonoma.co.kr";
