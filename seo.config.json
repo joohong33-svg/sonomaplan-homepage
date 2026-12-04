@@ -9,8 +9,12 @@
   "keywords": "부산 웨딩플래너, 부산 웨딩컨설팅, 호텔웨딩, 스몰웨딩, 프라이빗웨딩, 부산 호텔웨딩, 웨딩 컨설팅, 소노마플랜, Sonoma Plan",
   "verification": {
     "_comment": "네이버 서치어드바이저·구글 서치콘솔에서 'HTML 태그' 방식으로 받은 content 값을 배열에 추가하세요. 기존 값은 sonomaplan.com 도메인용입니다.",
-    "naver": ["a2a040a8e1e471d2da890727efb62575595a0329"],
-    "google": ["tqBouyEcpGLqrdoLfgMV_tC5_RRN6WgTLKX6krKB1hM"]
+    "naver": [
+      "a2a040a8e1e471d2da890727efb62575595a0329"
+    ],
+    "google": [
+      "tqBouyEcpGLqrdoLfgMV_tC5_RRN6WgTLKX6krKB1hM"
+    ]
   },
   "business": {
     "legalName": "주식회사 소노마플랜",
@@ -28,7 +32,10 @@
     },
     "areaServed": "부산광역시",
     "foundingDate": "2017-04",
-    "sameAs": ["https://www.instagram.com/sonoma_plan/", "http://pf.kakao.com/_xkwgGj"],
+    "sameAs": [
+      "https://www.instagram.com/sonoma_plan/",
+      "http://pf.kakao.com/_xkwgGj"
+    ],
     "priceRange": "₩₩₩"
   },
   "pages": [
@@ -94,10 +101,10 @@
     {
       "file": "thebay101.html",
       "path": "/thebay101",
-      "title": "더베이101 웨딩 | 소노마플랜 베뉴",
-      "h1": "더베이101 웨딩",
-      "breadcrumb": "더베이101 웨딩",
-      "description": "부산 마린시티 더베이101에서 열리는 소노마플랜의 웨딩. 바다와 도시 야경을 배경으로 한 특별한 예식 공간을 소개합니다.",
+      "title": "더베이101 웨딩홀 | 소노마플랜 베뉴",
+      "h1": "더베이101 웨딩홀",
+      "breadcrumb": "더베이101 웨딩홀",
+      "description": "해운대 동백섬 입구 더베이101 3층 루프탑 테라스 웨딩. 바다와 마린시티 스카이라인을 배경으로 하루 두 팀, 3시간 단독 대관으로 예식과 1층 갤러리홀 식사가 한 건물에서 이어집니다.",
       "priority": "0.7",
       "changefreq": "monthly"
     },

@@ -1,0 +1,126 @@
+/* 베뉴 세부 페이지 (해그리다·더베이101) */
+.vn-page {
+  --vn-ink: #1b1a1f;
+  --vn-soft: #6b6973;
+  --vn-line: #e6e3e5;
+  --vn-accent: #3f5b4a;
+  font-family: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  color: var(--vn-ink);
+  background: #fff;
+  word-break: keep-all;
+}
+.vn-page *, .vn-page *::before, .vn-page *::after { box-sizing: border-box; }
+.vn-page p, .vn-page h2, .vn-page h3, .vn-page dl, .vn-page dd, .vn-page figure { margin: 0; }
+
+/* 히어로 영상 */
+.vn-hero { position: relative; height: 100vh; height: 100svh; min-height: 520px; max-height: 1000px; overflow: hidden; background: #111; }
+.vn-hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.vn-hero-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.25) 0%, rgba(0,0,0,.05) 40%, rgba(0,0,0,.45) 100%); }
+.vn-hero-text { position: absolute; left: 0; right: 0; bottom: 14%; text-align: center; color: #fff; padding: 0 20px; }
+.vn-hero-en { font-size: 15px; letter-spacing: .28em; text-transform: uppercase; opacity: .9; }
+.vn-hero-ko { margin-top: 12px !important; font-size: 44px; font-weight: 500 !important; letter-spacing: -0.01em; line-height: 1.25; }
+
+/* 베뉴 링크 바 */
+.vn-tabs { display: flex; justify-content: center; gap: 56px; padding: 44px 20px 0; flex-wrap: wrap; }
+.vn-tab { display: flex; flex-direction: column; align-items: center; gap: 8px; text-decoration: none; color: #9a98a0; transition: color .15s; }
+.vn-tab-name { font-size: 18px; font-weight: 600; }
+.vn-tab-sub { min-width: 104px; padding: 2px 12px; border: 1px solid currentColor; border-radius: 4px; font-size: 12px; text-align: center; line-height: 1.6; }
+.vn-tab:hover { color: var(--vn-ink); }
+.vn-tab.is-active { color: var(--vn-accent); }
+.vn-tab.is-active .vn-tab-sub { color: var(--vn-ink); border-color: var(--vn-ink); }
+
+/* 소개 */
+.vn-intro { max-width: 860px; margin: 0 auto; padding: 96px 24px 120px; text-align: center; }
+.vn-intro-en { font-size: 30px; font-weight: 300; letter-spacing: .02em; }
+.vn-intro-line { display: block; width: 1px; height: 40px; margin: 22px auto; background: var(--vn-ink); }
+.vn-intro-tag { font-size: 22px; line-height: 1.6; color: var(--vn-accent); font-weight: 500; }
+.vn-intro-text { margin-top: 28px; font-size: 16px; line-height: 1.9; color: var(--vn-soft); }
+.vn-intro-text p + p { margin-top: 4px; }
+
+/* 갤러리: 사진 슬라이드 + 설명 */
+.vn-gallery { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); align-items: stretch; margin-bottom: 120px; }
+.vn-gallery.is-reverse { grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); }
+.vn-gallery.is-reverse .vn-slider { order: 2; }
+.vn-slider { position: relative; overflow: hidden; }
+.vn-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; height: 720px; }
+.vn-track::-webkit-scrollbar { display: none; }
+.vn-slide { flex: 0 0 auto; height: 100%; scroll-snap-align: start; margin-right: 8px !important; }
+.vn-slide img { display: block; height: 100%; width: auto; max-width: none; object-fit: cover; }
+.vn-gallery-text { display: flex; flex-direction: column; justify-content: center; padding: 40px 48px; }
+.vn-gallery-title { font-size: 40px; font-weight: 300 !important; line-height: 1.2; letter-spacing: -0.01em; }
+.vn-gallery-ko { margin-top: 14px !important; font-size: 15px; font-weight: 600; color: var(--vn-accent); }
+.vn-gallery-desc { margin-top: 18px !important; font-size: 15px; line-height: 1.8; color: var(--vn-soft); }
+.vn-nav { display: flex; align-items: center; gap: 14px; margin-top: 40px; }
+.vn-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--vn-ink); border-radius: 50%; background: #fff; color: var(--vn-ink); cursor: pointer; transition: background-color .15s, color .15s; }
+.vn-btn:hover { background: var(--vn-ink); color: #fff; }
+.vn-count { font-size: 13px; color: var(--vn-soft); min-width: 44px; text-align: center; }
+.vn-count b { color: var(--vn-ink); font-weight: 600; }
+
+/* 공통 섹션 제목 */
+.vn-sec-title { font-size: 40px; font-weight: 300 !important; letter-spacing: -0.01em; margin-bottom: 36px !important; }
+
+/* 예식 안내 */
+.vn-facts { max-width: 1866px; margin: 0 auto 120px; padding: 0 27px; }
+.vn-facts-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--vn-ink); }
+.vn-facts-grid > div { padding: 28px 24px 32px 0; border-bottom: 1px solid var(--vn-line); }
+.vn-facts-grid dt { font-size: 14px; font-weight: 700; color: var(--vn-accent); }
+.vn-facts-grid dd { margin-top: 10px !important; font-size: 17px; line-height: 1.6; }
+
+/* 오시는 길 */
+.vn-location { max-width: 1866px; margin: 0 auto; padding: 0 27px 120px; }
+.vn-loc-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+.vn-map { position: relative; height: 440px; border-radius: 20px; overflow: hidden; border: 1px solid var(--vn-line); background: #f4f2f3; }
+.vn-map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.vn-addr { font-size: 22px; font-weight: 600; line-height: 1.5; }
+.vn-tel { margin-top: 8px !important; font-size: 15px; color: var(--vn-soft); }
+.vn-tel a { color: var(--vn-ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.vn-dir { margin-top: 28px !important; border-top: 1px solid var(--vn-line); }
+.vn-dir > div { display: grid; grid-template-columns: 84px 1fr; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--vn-line); font-size: 15px; line-height: 1.7; }
+.vn-dir dt { font-weight: 700; }
+.vn-dir dd { color: var(--vn-soft); }
+.vn-mapbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 24px; }
+.vn-mapbtns a { display: flex; align-items: center; justify-content: center; min-height: 48px; border: 1px solid var(--vn-ink); border-radius: 999px; color: var(--vn-ink); font-size: 15px; font-weight: 700; text-decoration: none; transition: background-color .15s, color .15s; }
+.vn-mapbtns a:hover { background: var(--vn-ink); color: #fff; }
+
+/* 상담 안내 */
+.vn-cta { padding: 100px 24px 140px; text-align: center; border-top: 1px solid var(--vn-line); }
+.vn-cta-text { font-size: 18px; line-height: 1.8; color: var(--vn-soft); }
+.vn-cta-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 240px; min-height: 54px; margin-top: 28px; border: 1px solid #000; border-radius: 999px; color: #000; font-size: 16px; font-weight: 700; text-decoration: none; transition: background-color .15s, color .15s; }
+.vn-cta-btn:hover { background: #000; color: #fff; }
+
+@media (max-width: 1023px) {
+  .vn-gallery, .vn-gallery.is-reverse { grid-template-columns: 1fr; }
+  .vn-gallery.is-reverse .vn-slider { order: 0; }
+  .vn-track { height: 560px; }
+  .vn-gallery-text { padding: 28px 27px 0; }
+  .vn-facts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vn-loc-wrap { grid-template-columns: 1fr; gap: 28px; }
+}
+@media (max-width: 767px) {
+  .vn-hero { min-height: 460px; height: 78svh; }
+  .vn-hero-ko { font-size: 30px; }
+  .vn-hero-en { font-size: 12px; }
+  .vn-tabs { gap: 24px; padding-top: 32px; }
+  .vn-tab-name { font-size: 16px; }
+  .vn-tab-sub { min-width: 92px; font-size: 11px; }
+  .vn-intro { padding: 64px 20px 80px; }
+  .vn-intro-en { font-size: 24px; }
+  .vn-intro-tag { font-size: 18px; }
+  .vn-intro-text { font-size: 15px; line-height: 1.8; }
+  .vn-gallery { margin-bottom: 72px; }
+  .vn-track { height: 420px; }
+  .vn-gallery-text { padding: 24px 18px 0; }
+  .vn-gallery-title { font-size: 30px; }
+  .vn-nav { margin-top: 24px; }
+  .vn-sec-title { font-size: 30px; margin-bottom: 24px !important; }
+  .vn-facts { padding: 0 18px; margin-bottom: 80px; }
+  .vn-facts-grid { grid-template-columns: 1fr; }
+  .vn-facts-grid > div { padding: 20px 0; }
+  .vn-location { padding: 0 18px 80px; }
+  .vn-map { height: 300px; }
+  .vn-addr { font-size: 19px; }
+  .vn-dir > div { grid-template-columns: 64px 1fr; font-size: 14px; }
+  .vn-cta { padding: 72px 20px 100px; }
+  .vn-cta-text { font-size: 16px; }
+}
+

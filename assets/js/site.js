@@ -190,7 +190,7 @@
   });
 
   /* ---------- Videos: show poster, play on button click (as original) ---------- */
-  document.querySelectorAll("video").forEach(function (v) {
+  document.querySelectorAll("video:not([data-bg-video])").forEach(function (v) {
     var wrap = v.parentElement;
     var btn = wrap && wrap.querySelector("[class*=play-button]");
     v.playsInline = true;
