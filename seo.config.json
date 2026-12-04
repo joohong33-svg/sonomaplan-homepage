@@ -109,6 +109,16 @@
       "changefreq": "monthly"
     },
     {
+      "file": "spaceonez.html",
+      "path": "/spaceonez",
+      "title": "스페이스원지 레스토랑 웨딩 | 소노마플랜 베뉴",
+      "h1": "스페이스원지",
+      "breadcrumb": "스페이스원지",
+      "description": "부산 영도 스페이스원지 레스토랑 웨딩. 높은 천고와 바다가 보이는 유리창, 오랜 시간을 담은 공간에서 50명부터 약 200석까지, 하루 두 팀만 소노마플랜 디렉팅으로 예식을 올립니다.",
+      "priority": "0.7",
+      "changefreq": "monthly"
+    },
+    {
       "file": "contact.html",
       "path": "/contact",
       "title": "상담 문의 | 소노마플랜 웨딩컨설팅",

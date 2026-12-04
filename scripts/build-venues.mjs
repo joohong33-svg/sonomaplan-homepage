@@ -11,11 +11,60 @@ const OVERLAY_ID = "6a4dc0b591ac94b33c571242";
 const VENUES = [
   { key: "hagrida", file: "venue_list01.html", href: "venue_list01", name: "해그리다 웨딩홀", place: "수영구 민락동" },
   { key: "thebay101", file: "thebay101.html", href: "thebay101", name: "더베이101 웨딩홀", place: "해운대 동백섬" },
+  { key: "spaceonez", file: "spaceonez.html", href: "spaceonez", name: "스페이스원지", place: "영도구 봉래동" },
 ];
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 const PAGES = {
+  spaceonez: {
+    heroEn: "Space Onez",
+    heroKo: "스페이스원지",
+    video: "assets/venue/spaceonez/hero.mp4",
+    poster: "assets/venue/spaceonez/hero-poster.jpg",
+    introEn: "Space Onez",
+    tagline: ["오랜 시간을 고스란히 담아낸 공간", "레스토랑에서 올리는 특별한 예식"],
+    intro: [
+      "예식은 공간이 주는 힘이 큽니다. 오래도록 기억에 남는 결혼식은 늘 조금 더 특별한 공간에서 시작됩니다.",
+      "영도의 시간을 그대로 품은 스페이스원지는 넓은 무대를 쓸 수 있는 전면과 높은 천고, 바다와 부산의 명소가 보이는 유리창 너머의 채광이 돋보이는 레스토랑입니다.",
+      "레스토랑을 예식 공간으로 바꾸는 디렉팅은 소노마플랜이 단독으로 맡아, 처음 만난 날 꿈꾸었던 장면을 두 분의 예식으로 완성합니다.",
+    ],
+    galleries: [
+      {
+        en: ["Gallery of", "Wedding Showcase"], ko: "웨딩 쇼케이스",
+        text: ["소노마플랜이 스페이스원지에서 진행한 웨딩 쇼케이스입니다.", "플라워 컬러와 스타일링은 디자인과 예산에 맞춰 바꿀 수 있습니다."],
+        imgs: ["onez-037", "onez-038", "onez-081", "onez-082", "onez-083", "onez-097", "onez-074", "onez-084"],
+      },
+      {
+        en: ["Gallery of", "Arch Window"], ko: "아치 창가",
+        text: ["높은 천고와 아치형 유리창으로 들어오는 빛이", "공간 전체를 환하게 채웁니다."],
+        imgs: ["onez-090", "onez-092", "onez-093", "onez-089", "onez-050", "onez-086"],
+      },
+      {
+        en: ["Gallery of", "Heritage Space"], ko: "오랜 시간을 담은 공간",
+        text: ["세월이 그대로 남은 벽과 철골 구조가", "다른 곳에서는 만날 수 없는 장면을 만듭니다."],
+        imgs: ["onez-024", "onez-013", "onez-010", "onez-026", "onez-031", "onez-035"],
+      },
+      {
+        en: ["Gallery of", "Dining"], ko: "다이닝",
+        text: ["스페이스원지가 직접 준비하는 파티 케이터링과", "든든한 스테이크·메인 메뉴로 하객을 맞이합니다."],
+        imgs: ["onez-102", "onez-066", "onez-072", "onez-059", "onez-065", "onez-036"],
+      },
+    ],
+    facts: [
+      ["하객 규모", "최소 50명부터 최대 약 200석, 인원에 맞춘 테이블 세팅"],
+      ["예식 타임", "하루 두 팀 (점심 또는 저녁)"],
+      ["대관 시간", "예식 1시간 30분 전부터 예식 기준 2시간 (일부 조율 가능)"],
+      ["식사", "스페이스원지 직접 제공, 스테이크류 또는 뷔페 (인원별 메뉴 선택)"],
+    ],
+    address: "부산 영도구 봉래나루로 214",
+    mapQuery: "부산 영도구 봉래나루로 214 스페이스원지",
+    directions: [
+      ["위치", "영도구 봉래동, 바다와 부산의 명소가 보이는 곳"],
+      ["주차", "건물 내 약 70~80대 (이중 주차 시 추가 가능), 외부 도로 주차도 가능해 여유롭습니다."],
+      ["디렉팅", "예식 진행과 디렉팅은 소노마플랜이 맡으며, 웨딩 준비는 개별로도 가능합니다."],
+    ],
+  },
   hagrida: {
     heroEn: "Haegrida Wedding Hall",
     heroKo: "해그리다 웨딩홀",
@@ -192,20 +241,21 @@ ${galleries}
 // 원래 플랫폼에서 받은 베뉴 페이지 원본(머리글·바닥글·카카오 버튼 포함)을 틀로 쓴다
 const template = fs.readFileSync("scripts/venue-template.html", "utf8");
 for (const v of VENUES) {
-  const own = fs.readFileSync(v.file, "utf8");
+  // 새 페이지는 아직 파일이 없으므로 틀의 head 를 쓰고, npm run seo 가 제목·설명을 채운다
+  const own = fs.existsSync(v.file) ? fs.readFileSync(v.file, "utf8") : template;
   const $own = cheerio.load(own, { decodeEntities: false });
   const $ = cheerio.load(template, { decodeEntities: false });
   // 머리말(head)은 각 페이지 것을 유지
   $("head").replaceWith($own("head").clone());
-  const header = $(`section[data-section-id="${HEADER_ID}"]`);
-  const pageBody = header.parent();
-  pageBody.children("section[data-section-id]").each((_, el) => {
-    const id = $(el).attr("data-section-id");
-    if (![HEADER_ID, FOOTER_ID, OVERLAY_ID].includes(id)) $(el).remove();
-  });
-  header.after(body(v.key));
+  // 페이지 구조: 머리글 section · PageView_body(본문) · PageView_bottom(바닥글) · PageView_floating(카카오 버튼)
+  // 본문 칸만 비우고 새 내용을 넣는다. 머리글·바닥글·카카오 버튼은 그대로 둔다.
+  const main = $(".PageView_body__3JAYF").first();
+  if (!main.length || !$(`section[data-section-id="${FOOTER_ID}"]`).length || !$(`section[data-section-id="${OVERLAY_ID}"]`).length) {
+    throw new Error("틀 페이지 구조가 예상과 다릅니다: " + v.file);
+  }
+  main.empty().append(body(v.key));
   let html = $.html();
-  if (!html.includes("assets/css/venue.css")) html = html.replace("</head>", '<link rel="stylesheet" href="assets/css/venue.css?v=1">\n</head>');
+  if (!html.includes("assets/css/venue.css")) html = html.replace("</head>", '<link rel="stylesheet" href="assets/css/venue.css?v=2">\n</head>');
   if (!html.includes("assets/js/venue.js")) html = html.replace("</body>", '<script src="assets/js/venue.js?v=1" defer></script>\n</body>');
   fs.writeFileSync(v.file, html);
   console.log("built", v.file, html.length);
