@@ -189,7 +189,8 @@ ${galleries}
 `;
 }
 
-const template = fs.readFileSync("venue_list01.html", "utf8");
+// 원래 플랫폼에서 받은 베뉴 페이지 원본(머리글·바닥글·카카오 버튼 포함)을 틀로 쓴다
+const template = fs.readFileSync("scripts/venue-template.html", "utf8");
 for (const v of VENUES) {
   const own = fs.readFileSync(v.file, "utf8");
   const $own = cheerio.load(own, { decodeEntities: false });
@@ -198,7 +199,7 @@ for (const v of VENUES) {
   $("head").replaceWith($own("head").clone());
   const header = $(`section[data-section-id="${HEADER_ID}"]`);
   const pageBody = header.parent();
-  pageBody.children().each((_, el) => {
+  pageBody.children("section[data-section-id]").each((_, el) => {
     const id = $(el).attr("data-section-id");
     if (![HEADER_ID, FOOTER_ID, OVERLAY_ID].includes(id)) $(el).remove();
   });
