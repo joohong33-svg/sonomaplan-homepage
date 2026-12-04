@@ -310,11 +310,32 @@
 .vn-msub { margin: 2px 0 6px; padding: 0 0 0 18px; list-style: none; }
 .vn-msub a { display: block; padding: 8px 0; font-family: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; font-size: 16px; color: #6b6973; text-decoration: none; }
 
-/* 머리글 로고 (원래 로고, 초록색 #184238) */
-.storename a { display: inline-flex; align-items: center; line-height: 0; }
-.storename img.sp-logo { display: block; height: 76px !important; width: 63px !important; max-width: none; object-fit: contain; }
+/* 머리글 로고: 맨 위에서는 엠블럼 로고, 스크롤하면 필기체 로고로 부드럽게 바뀜 (html.sp-scrolled 는 site.js 가 붙임) */
+.storename a {
+  position: relative; display: block; line-height: 0;
+  width: 63px; height: 76px;
+  transition: width .6s cubic-bezier(.22,.61,.36,1), height .6s cubic-bezier(.22,.61,.36,1);
+}
+.storename img.sp-logo, .storename img.sp-script {
+  position: absolute; left: 0; top: 50%; max-width: none; display: block;
+  transition: opacity .5s ease, transform .6s cubic-bezier(.22,.61,.36,1);
+  will-change: opacity, transform;
+}
+.storename img.sp-logo { width: 63px !important; height: 76px !important; transform: translateY(-50%); transform-origin: left center; }
+.storename img.sp-script { width: 219px !important; height: 36px !important; opacity: 0; transform: translateY(-10%); pointer-events: none; }
+html.sp-scrolled .storename a { width: 219px; height: 36px; }
+html.sp-scrolled .storename img.sp-logo { opacity: 0; transform: translateY(-50%) scale(.55); }
+html.sp-scrolled .storename img.sp-script { opacity: 1; transform: translateY(-50%); transition-delay: .08s; }
 header.header .logoBox { padding: 0; }
+header.header { transition: padding .6s cubic-bezier(.22,.61,.36,1); }
+header.header .bgColor { transition: background-color .5s ease, backdrop-filter .5s ease; }
+html.sp-scrolled header.header .bgColor { background-color: rgba(255,255,255,.9) !important; backdrop-filter: blur(8px); }
 @media (max-width: 767px) {
-  .storename img.sp-logo { height: 54px !important; width: 45px !important; }
-  header.header .logoBox { padding: 0; }
+  .storename a { width: 45px; height: 54px; }
+  .storename img.sp-logo { width: 45px !important; height: 54px !important; }
+  .storename img.sp-script { width: 158px !important; height: 26px !important; }
+  html.sp-scrolled .storename a { width: 158px; height: 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .storename a, .storename img.sp-logo, .storename img.sp-script, header.header { transition: none !important; }
 }

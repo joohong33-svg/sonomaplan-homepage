@@ -23,6 +23,20 @@
     });
   });
 
+  /* ---------- 스크롤하면 머리글 로고를 필기체로 (부드러운 전환은 custom.css) ---------- */
+  // 머리글 높이가 바뀌며 스크롤 위치가 살짝 움직여도 깜빡이지 않게 켜는 기준(80)과 끄는 기준(20)을 다르게 둔다.
+  (function () {
+    var root = document.documentElement, on = false, ticking = false;
+    function update() {
+      ticking = false;
+      var y = window.pageYOffset || root.scrollTop;
+      if (!on && y > 80) { on = true; root.classList.add("sp-scrolled"); }
+      else if (on && y < 20) { on = false; root.classList.remove("sp-scrolled"); }
+    }
+    window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  })();
+
   /* ---------- FAQ accordion ---------- */
   document.querySelectorAll(".faqItem").forEach(function (item) {
     var heading = item.querySelector(".faqHeading") || item;
