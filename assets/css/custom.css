@@ -274,3 +274,16 @@
   }
   [data-block-id="69c0c57f0b3a309c3ac95c50"] p span { white-space: nowrap; }
 }
+/* Location: FAQ와 같은 최대 넓이(1920px 안쪽 1866px), 지도·상담신청 반반, 패널 검은 바탕 제거 */
+.inq-title, .inq-wrap { max-width: 1866px; margin-left: auto; margin-right: auto; }
+.inq-wrap, .inq-wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+@media (max-width: 1023px) { .inq-wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+@media (max-width: 767px) { .inq-wrap { grid-template-columns: 1fr; } }
+.inq-panel { background: none; padding: 0; border-radius: 0; }
+.inq-head { margin: 0 0 20px; color: var(--inq-ink); }
+.inq-head-desc { color: var(--inq-ink-soft); }
+.inq-card { border: 1px solid var(--inq-line); border-radius: 24px; padding: 28px; }
+@media (max-width: 767px) {
+  .inq-panel { padding: 0; }
+  .inq-card { padding: 18px; border-radius: 20px; }
+}
