@@ -310,11 +310,11 @@
 .vn-msub { margin: 2px 0 6px; padding: 0 0 0 18px; list-style: none; }
 .vn-msub a { display: block; padding: 8px 0; font-family: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; font-size: 16px; color: #6b6973; text-decoration: none; }
 
-/* 머리글 로고 (더채플 스타일 라인 로고) */
+/* 머리글 로고 (원래 로고, 초록색 #184238) */
 .storename a { display: inline-flex; align-items: center; line-height: 0; }
-.storename img.sp-logo { display: block; height: 76px !important; width: 100px !important; max-width: none; object-fit: contain; }
+.storename img.sp-logo { display: block; height: 76px !important; width: 63px !important; max-width: none; object-fit: contain; }
 header.header .logoBox { padding: 0; }
 @media (max-width: 767px) {
-  .storename img.sp-logo { height: 54px !important; width: 71px !important; }
+  .storename img.sp-logo { height: 54px !important; width: 45px !important; }
   header.header .logoBox { padding: 0; }
 }
