@@ -287,3 +287,10 @@
   .inq-panel { padding: 0; }
   .inq-card { padding: 18px; border-radius: 20px; }
 }
+/* 검정 테두리가 상담신청 제목까지 감싸도록: 테두리를 패널로 옮김 */
+.inq-panel { border: 1px solid #000; border-radius: 24px; padding: 32px 28px 28px; background: #fff; }
+.inq-card { border: 0; border-radius: 0; padding: 0; }
+@media (max-width: 767px) {
+  .inq-panel { padding: 24px 18px 18px; border-radius: 20px; }
+  .inq-card { padding: 0; }
+}
