@@ -282,7 +282,7 @@
 .inq-panel { background: none; padding: 0; border-radius: 0; }
 .inq-head { margin: 0 0 20px; color: var(--inq-ink); }
 .inq-head-desc { color: var(--inq-ink-soft); }
-.inq-card { border: 1px solid var(--inq-line); border-radius: 24px; padding: 28px; }
+.inq-card { border: 1px solid #000; border-radius: 24px; padding: 28px; }
 @media (max-width: 767px) {
   .inq-panel { padding: 0; }
   .inq-card { padding: 18px; border-radius: 20px; }
