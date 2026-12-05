@@ -37,6 +37,13 @@ const organization = {
   sameAs: b.sameAs,
 };
 
+// Google 애널리틱스(GA4) 태그 — seo.config.json 의 analytics.ga4 가 있을 때만
+const GA4 = (cfg.analytics && cfg.analytics.ga4) || "";
+const gaTag = GA4 ? [
+  `<script async src="https://www.googletagmanager.com/gtag/js?id=${esc(GA4)}"></script>`,
+  `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","${esc(GA4)}");</script>`,
+].join("\n") : "";
+
 function headBlock(page, $) {
   const url = abs(page.path);
   const lines = [
@@ -101,6 +108,7 @@ function headBlock(page, $) {
 
   const ld = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
   lines.push(`<script type="application/ld+json">${ld}</script>`);
+  if (gaTag) lines.push(gaTag);
   return "\n<!-- SEO:START (scripts/seo.mjs 가 생성) -->\n" + lines.join("\n") + "\n<!-- SEO:END -->\n";
 }
 
@@ -208,6 +216,7 @@ fs.writeFileSync(path.join(ROOT, "404.html"), `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>페이지를 찾을 수 없습니다 | ${esc(cfg.siteName)}</title>
 <meta name="robots" content="noindex">
+${gaTag}
 <link rel="icon" href="${abs(cfg.favicon)}">
 <style>
   body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:Pretendard,"Noto Sans KR",sans-serif;background:#fff;color:#222;text-align:center;padding:24px;box-sizing:border-box}

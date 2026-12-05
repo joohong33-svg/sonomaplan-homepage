@@ -149,6 +149,17 @@
     });
   });
 
+  /* ---------- GA4 전환 이벤트 ---------- */
+  // gtag 는 <head> 의 GA4 태그(scripts/seo.mjs 가 넣음)가 정의합니다.
+  function track(name, params) {
+    try { if (typeof window.gtag === "function") window.gtag("event", name, params || {}); } catch (err) {}
+  }
+  // 카카오톡 문의: 카카오톡 채널 링크(pf.kakao.com) 클릭
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="pf.kakao.com"]');
+    if (a) track("kakao_inquiry", { link_url: a.href });
+  }, true);
+
   /* ---------- 문의 폼: FormSubmit 으로 메일 전송 ---------- */
   // 받는 주소. FormSubmit 인증 메일의 안내대로 무작위 별칭 문자열로 바꾸면 주소가 소스에 노출되지 않습니다.
   var FORM_ENDPOINT = "https://formsubmit.co/ajax/jh_cha@sonoma.co.kr";
@@ -191,6 +202,8 @@
         .then(function (r) { return r.json().then(function (d) { if (!r.ok || String(d.success) !== "true") throw d; }); })
         .then(function () {
           form.reset();
+          // 상담완료: 문의가 실제로 접수된 뒤에만 기록
+          track("consult_complete", { form_location: location.pathname });
           alert("문의가 접수되었습니다.\n확인 후 남겨주신 연락처로 빠르게 연락드리겠습니다.");
         })
         .catch(function () {
