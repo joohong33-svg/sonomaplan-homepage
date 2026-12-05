@@ -37,11 +37,11 @@ const organization = {
   sameAs: b.sameAs,
 };
 
-// Google 애널리틱스(GA4) 태그 — seo.config.json 의 analytics.ga4 가 있을 때만
-const GA4 = (cfg.analytics && cfg.analytics.ga4) || "";
-const gaTag = GA4 ? [
-  `<script async src="https://www.googletagmanager.com/gtag/js?id=${esc(GA4)}"></script>`,
-  `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","${esc(GA4)}");</script>`,
+// Google 태그(GA4) — seo.config.json 의 analytics.googleTag 가 있을 때만. GA 의 '직접 설치' 안내 코드와 동일
+const GTAG = (cfg.analytics && cfg.analytics.googleTag) || "";
+const gaTag = GTAG ? [
+  `<script async src="https://www.googletagmanager.com/gtm.js?id=${esc(GTAG)}"></script>`,
+  `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());</script>`,
 ].join("\n") : "";
 
 function headBlock(page, $) {
