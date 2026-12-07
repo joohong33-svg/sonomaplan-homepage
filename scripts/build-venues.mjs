@@ -143,7 +143,6 @@ const PAGES = {
       ["대관 시간", "3시간 — 예식 1시간 전부터 예식 후 2시간까지"],
       ["다이닝", "1층 갤러리홀 웨딩 뷔페, 보증 인원 100명"],
     ],
-    form: true, // Location 오른쪽에 상담신청 폼
     address: "부산 해운대구 동백로 52 (우동 747-7)",
     mapQuery: "부산 해운대구 동백로 52 더베이101",
     directions: [
@@ -166,7 +165,7 @@ const INQUIRY_PANEL = (() => {
 })();
 
 function body(key) {
-  const p = PAGES[key];
+  const p = { form: true, ...PAGES[key] }; // 모든 베뉴: Location 오른쪽에 상담신청 폼 (끄려면 해당 홀에 form: false)
   const dir = `assets/venue/${key}/`;
   const tabs = VENUES.map((v) => `
       <a class="vn-tab${v.key === key ? " is-active" : ""}" href="${v.href}"${v.key === key ? ' aria-current="page"' : ""}>
