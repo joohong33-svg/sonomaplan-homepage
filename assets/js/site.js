@@ -195,7 +195,6 @@
           "결혼예정일": val("결혼예정일") || "-",
           "이름": val("이름"),
           "연락처": phone,
-          "문의내용": val("문의내용"),
           "문의 페이지": document.title.split("|")[0].trim() + " (" + location.pathname + ")",
           _subject: "[소노마플랜 홈페이지] 새 상담 문의 - " + val("이름"),
           _template: "table",
