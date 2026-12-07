@@ -160,9 +160,17 @@
     if (a) track("kakao_inquiry", { link_url: a.href });
   }, true);
 
-  /* ---------- 문의 폼: FormSubmit 으로 메일 전송 ---------- */
-  // 받는 주소. FormSubmit 인증 메일의 안내대로 무작위 별칭 문자열로 바꾸면 주소가 소스에 노출되지 않습니다.
-  var FORM_ENDPOINT = "https://formsubmit.co/ajax/jh_cha@sonoma.co.kr";
+  /* ---------- 문의 폼: 접수 서버(sonomaplan-api, Vercel)로 전송 → 저장 + 슬랙 #소노마플랜 알림 ---------- */
+  // 서버 코드는 비공개 저장소 joohong33-svg/sonomaplan-api 에 있습니다. 관리자 페이지: /admin
+  var FORM_ENDPOINT = "https://sonomaplan-api.vercel.app/api/lead";
+  // 어느 페이지에서 신청했는지 (관리자 화면의 소노마플랜 / 해그리다 / 더베이101 / 원지 구분)
+  function leadSource() {
+    var p = location.pathname.replace(/\.html$/, "");
+    if (/\/venue_list01$/.test(p)) return "hagrida";
+    if (/\/thebay101$/.test(p)) return "thebay101";
+    if (/\/spaceonez$/.test(p)) return "onez";
+    return "sonomaplan";
+  }
   document.querySelectorAll("form").forEach(function (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -192,24 +200,28 @@
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
-          "결혼예정일": val("결혼예정일") || "-",
-          "이름": val("이름"),
-          "연락처": phone,
-          "문의 페이지": document.title.split("|")[0].trim() + " (" + location.pathname + ")",
-          _subject: "[소노마플랜 홈페이지] 새 상담 문의 - " + val("이름"),
-          _template: "table",
-          _honey: val("_honey")
+          source: leadSource(),
+          weddingPeriod: val("결혼예정일"),
+          name: val("이름"),
+          phone: phone,
+          agreePrivacy: true,
+          page: document.title.split("|")[0].trim() + " (" + location.pathname + ")",
+          website: val("_honey")
         })
       })
-        .then(function (r) { return r.json().then(function (d) { if (!r.ok || String(d.success) !== "true") throw d; }); })
+        .then(function (r) {
+          return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok || d.ok !== true) throw d; });
+        })
         .then(function () {
           form.reset();
           // 상담완료: 문의가 실제로 접수된 뒤에만 기록
           track("consult_complete", { form_location: location.pathname });
           alert("문의가 접수되었습니다.\n확인 후 남겨주신 연락처로 빠르게 연락드리겠습니다.");
         })
-        .catch(function () {
-          alert("전송 중 문제가 발생했습니다.\n잠시 후 다시 시도하시거나 전화(051-751-2727)로 문의해 주세요.");
+        .catch(function (err) {
+          // 서버가 알려준 이유(예: 휴대폰번호 형식)가 있으면 그대로 보여 줌
+          var msg = err && typeof err.message === "string" && /[가-힣]/.test(err.message) ? err.message : "";
+          alert(msg || "전송 중 문제가 발생했습니다.\n잠시 후 다시 시도하시거나 전화(051-751-2727)로 문의해 주세요.");
         })
         .then(function () {
           delete form.dataset.sending;

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>상담신청 관리 | 소노마플랜</title>
+<link rel="icon" href="assets/images/sonoma-logo-green.svg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root { --green: #184238; --ink: #1b1a1f; --soft: #6b6973; --line: #e6e3e5; --bg: #f6f5f3; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: var(--ink); background: var(--bg); word-break: keep-all; }
+  button, input { font: inherit; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 28px 20px 80px; }
+  header { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
+  header img { width: 40px; height: 48px; }
+  header h1 { margin: 0; font-size: 22px; font-weight: 700; }
+  header .sp { flex: 1; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 16px; border: 1px solid var(--ink); border-radius: 999px; background: #fff; color: var(--ink); font-size: 14px; font-weight: 600; cursor: pointer; }
+  .btn:hover { background: var(--ink); color: #fff; }
+  .btn.danger { border-color: #c8102e; color: #c8102e; }
+  .btn.danger:hover { background: #c8102e; color: #fff; }
+  .btn:disabled { opacity: .4; cursor: default; background: #fff; color: var(--ink); }
+
+  /* 로그인 */
+  .login { max-width: 380px; margin: 12vh auto 0; padding: 36px 28px; background: #fff; border: 1px solid #000; border-radius: 24px; text-align: center; }
+  .login img { width: 63px; height: 76px; }
+  .login h1 { margin: 14px 0 6px; font-size: 20px; }
+  .login p { margin: 0 0 22px; color: var(--soft); font-size: 14px; }
+  .login input { width: 100%; min-height: 50px; padding: 0 16px; border: 1px solid var(--line); border-radius: 12px; font-size: 16px; text-align: center; letter-spacing: .2em; outline: none; }
+  .login input:focus { border-color: var(--green); }
+  .login .btn { width: 100%; min-height: 50px; margin-top: 12px; background: var(--green); border-color: var(--green); color: #fff; font-size: 16px; }
+  .login .err { min-height: 20px; margin-top: 12px; color: #c8102e; font-size: 14px; }
+
+  /* 구분 탭 */
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .tab { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .tab b { min-width: 24px; padding: 1px 8px; border-radius: 999px; background: var(--bg); font-size: 13px; }
+  .tab.on { background: var(--green); border-color: var(--green); color: #fff; }
+  .tab.on b { background: rgba(255,255,255,.2); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .bar input[type=search] { flex: 1; min-width: 180px; min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff; outline: none; }
+  .bar .info { color: var(--soft); font-size: 13px; }
+
+  /* 목록 */
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 13px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+  th { background: #faf9f8; color: var(--soft); font-weight: 600; font-size: 13px; white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  td.chk, th.chk { width: 44px; text-align: center; }
+  td a { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+  .src { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .src-sonomaplan { background: #e7efec; color: var(--green); }
+  .src-hagrida { background: #f4ece4; color: #8a5a2b; }
+  .src-thebay101 { background: #e5eef7; color: #24527a; }
+  .src-onez { background: #efe8f4; color: #5e3b7a; }
+  .spam { margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: #fdeaea; color: #c8102e; font-size: 11px; font-weight: 700; }
+  .page { color: var(--soft); font-size: 13px; }
+  .empty { padding: 60px 20px; text-align: center; color: var(--soft); }
+  @media (max-width: 760px) {
+    thead { display: none; }
+    table, tbody, tr, td { display: block; width: 100%; }
+    tr { position: relative; padding: 14px 14px 14px 48px; border-bottom: 1px solid var(--line); }
+    td { padding: 2px 0; border: 0; }
+    td.chk { position: absolute; left: 6px; top: 14px; width: 36px; }
+    td[data-k]::before { content: attr(data-k) " · "; color: var(--soft); font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<div id="login" class="login" hidden>
+  <img src="assets/images/sonoma-logo-green.svg" alt="소노마플랜">
+  <h1>상담신청 관리</h1>
+  <p>관리자 비밀번호를 입력해 주세요.</p>
+  <form id="loginForm">
+    <input id="pw" type="password" inputmode="numeric" autocomplete="current-password" aria-label="관리자 비밀번호" placeholder="비밀번호">
+    <button class="btn" type="submit">들어가기</button>
+    <div class="err" id="loginErr" role="alert"></div>
+  </form>
+</div>
+
+<div id="app" class="wrap" hidden>
+  <header>
+    <img src="assets/images/sonoma-logo-green.svg" alt="">
+    <h1>상담신청 관리</h1>
+    <span class="sp"></span>
+    <button class="btn" id="reload" type="button">새로고침</button>
+    <button class="btn" id="csv" type="button">엑셀(CSV) 받기</button>
+    <button class="btn" id="logout" type="button">로그아웃</button>
+  </header>
+  <nav class="tabs" id="tabs" aria-label="신청 구분"></nav>
+  <div class="bar">
+    <input type="search" id="q" placeholder="이름 또는 연락처 검색">
+    <button class="btn danger" id="del" type="button" disabled>선택 삭제</button>
+    <span class="info" id="info"></span>
+  </div>
+  <div class="card">
+    <table>
+      <thead><tr><th class="chk"><input type="checkbox" id="all" aria-label="전체 선택"></th><th>접수일시</th><th>구분</th><th>결혼예정일</th><th>이름</th><th>연락처</th><th>신청 페이지</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var API = "https://sonomaplan-api.vercel.app/api/admin";
+  var TABS = [["all", "전체"], ["sonomaplan", "소노마플랜"], ["hagrida", "해그리다"], ["thebay101", "더베이101"], ["onez", "원지"]];
+  var KEY = "sp_admin_pw";
+  var leads = [], tab = "all", pw = sessionStorage.getItem(KEY) || "";
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+
+  function call(payload) {
+    return fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.assign({ password: pw }, payload)) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { d.status = r.status; return d; }); });
+  }
+  function fmt(iso) {
+    var d = new Date(iso);
+    return d.toLocaleString("ko-KR", { timeZone: "Asia/Seoul", year: "2-digit", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false });
+  }
+  function showLogin(msg) {
+    $("app").hidden = true; $("login").hidden = false;
+    $("loginErr").textContent = msg || ""; $("pw").value = ""; $("pw").focus();
+  }
+  function load() {
+    $("info").textContent = "불러오는 중...";
+    return call({ action: "list" }).then(function (d) {
+      if (d.status === 401) { sessionStorage.removeItem(KEY); pw = ""; showLogin(d.message); return; }
+      if (!d.ok) { $("info").textContent = d.message || "목록을 불러오지 못했습니다."; return; }
+      sessionStorage.setItem(KEY, pw);
+      leads = d.leads || [];
+      $("login").hidden = true; $("app").hidden = false;
+      render();
+    }).catch(function () { $("info").textContent = "서버에 연결하지 못했습니다. 잠시 후 새로고침해 주세요."; });
+  }
+  function visible() {
+    var q = $("q").value.trim(), digits = q.replace(/\D/g, "");
+    return leads.filter(function (l) {
+      if (tab !== "all" && l.source !== tab) return false;
+      if (!q) return true;
+      return l.name.indexOf(q) > -1 || (digits && l.phone.replace(/\D/g, "").indexOf(digits) > -1);
+    });
+  }
+  function render() {
+    $("tabs").innerHTML = TABS.map(function (t) {
+      var n = t[0] === "all" ? leads.length : leads.filter(function (l) { return l.source === t[0]; }).length;
+      return '<button type="button" class="tab' + (tab === t[0] ? " on" : "") + '" data-tab="' + t[0] + '">' + t[1] + " <b>" + n + "</b></button>";
+    }).join("");
+    var list = visible();
+    $("rows").innerHTML = list.length ? list.map(function (l) {
+      return '<tr><td class="chk"><input type="checkbox" class="pick" value="' + l.id + '" aria-label="' + esc(l.name) + ' 선택"></td>' +
+        '<td data-k="접수">' + fmt(l.createdAt) + "</td>" +
+        '<td><span class="src src-' + esc(l.source) + '">' + esc(l.sourceLabel) + "</span>" + (l.suspectedSpam ? '<span class="spam">스팸 의심</span>' : "") + "</td>" +
+        '<td data-k="결혼예정일">' + esc(l.weddingPeriod || "-") + "</td>" +
+        '<td data-k="이름"><strong>' + esc(l.name) + "</strong></td>" +
+        '<td data-k="연락처"><a href="tel:' + esc(l.phone.replace(/\D/g, "")) + '">' + esc(l.phone) + "</a></td>" +
+        '<td class="page" data-k="페이지">' + esc(l.page) + "</td></tr>";
+    }).join("") : '<tr><td colspan="7" class="empty">아직 신청이 없습니다.</td></tr>';
+    $("all").checked = false;
+    $("info").textContent = list.length + "건";
+    syncDel();
+  }
+  function picked() { return [].map.call(document.querySelectorAll(".pick:checked"), function (c) { return Number(c.value); }); }
+  function syncDel() { var n = picked().length; $("del").disabled = !n; $("del").textContent = n ? "선택 삭제 (" + n + ")" : "선택 삭제"; }
+
+  $("loginForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    pw = $("pw").value.trim();
+    if (!pw) return;
+    $("loginErr").textContent = "확인 중...";
+    load();
+  });
+  $("tabs").addEventListener("click", function (e) { var b = e.target.closest("[data-tab]"); if (b) { tab = b.getAttribute("data-tab"); render(); } });
+  $("q").addEventListener("input", render);
+  $("rows").addEventListener("change", syncDel);
+  $("all").addEventListener("change", function () { document.querySelectorAll(".pick").forEach(function (c) { c.checked = $("all").checked; }); syncDel(); });
+  $("reload").addEventListener("click", load);
+  $("logout").addEventListener("click", function () { sessionStorage.removeItem(KEY); pw = ""; leads = []; showLogin(); });
+  $("del").addEventListener("click", function () {
+    var ids = picked();
+    if (!ids.length || !confirm(ids.length + "건을 삭제할까요?\n삭제하면 되돌릴 수 없습니다.")) return;
+    call({ action: "delete", ids: ids }).then(function (d) {
+      if (!d.ok) { alert(d.message || "삭제하지 못했습니다."); return; }
+      load();
+    });
+  });
+  $("csv").addEventListener("click", function () {
+    var rows = [["접수일시", "구분", "결혼예정일", "이름", "연락처", "신청 페이지", "스팸 의심"]].concat(visible().map(function (l) {
+      return [fmt(l.createdAt), l.sourceLabel, l.weddingPeriod, l.name, l.phone, l.page, l.suspectedSpam ? "예" : ""];
+    }));
+    var csv = "﻿" + rows.map(function (r) { return r.map(function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; }).join(","); }).join("\r\n");
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    a.download = "소노마플랜_상담신청_" + new Date().toISOString().slice(0, 10) + ".csv";
+    a.click();
+  });
+
+  if (pw) load(); else showLogin();
+})();
+</script>
+</body>
+</html>
