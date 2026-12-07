@@ -168,15 +168,16 @@
       e.preventDefault();
       if (form.dataset.sending) return;
       var missing = [].filter.call(form.querySelectorAll("[data-required='true']"), function (el) {
+        if (el.type === "radio") return !form.querySelector("[name='" + el.name + "']:checked");
         return el.type === "checkbox" ? !el.checked : !String(el.value || "").trim();
       });
       if (missing.length) {
         var name = missing[0].getAttribute("data-inputname") || "필수 항목";
-        alert((name === "개인정보수집동의" ? "개인정보 수집 및 이용에 동의" : name + " 항목을 입력") + "해 주세요.");
+        alert((name === "개인정보수집동의" ? "개인정보 수집 및 이용에 동의" : name + (missing[0].type === "radio" ? " 항목을 선택" : " 항목을 입력")) + "해 주세요.");
         if (missing[0].focus) missing[0].focus();
         return;
       }
-      var val = function (n) { var el = form.querySelector("[name='" + n + "']"); return el ? String(el.value).trim() : ""; };
+      var val = function (n) { var el = form.querySelector("[name='" + n + "']:checked") || form.querySelector("[name='" + n + "']:not([type=radio])"); return el ? String(el.value).trim() : ""; };
       var phone = val("연락처");
       if (phone.replace(/[^0-9]/g, "").length < 9) {
         alert("휴대폰번호를 정확히 입력해 주세요.");
@@ -191,9 +192,11 @@
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
+          "결혼예정일": val("결혼예정일") || "-",
           "이름": val("이름"),
           "연락처": phone,
           "문의내용": val("문의내용"),
+          "문의 페이지": document.title.split("|")[0].trim() + " (" + location.pathname + ")",
           _subject: "[소노마플랜 홈페이지] 새 상담 문의 - " + val("이름"),
           _template: "table",
           _honey: val("_honey")

@@ -339,3 +339,12 @@ html.sp-scrolled header.header .bgColor { background-color: rgba(255,255,255,.9)
 @media (prefers-reduced-motion: reduce) {
   .storename a, .storename img.sp-logo, .storename img.sp-script, header.header { transition: none !important; }
 }
+
+/* 상담신청: 결혼예정일 선택 버튼 (2027 / 2028 / 미정) */
+.inq-chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.inq-chip { position: relative; display: block; margin: 0; cursor: pointer; }
+.inq-chip input { position: absolute; top: 0; left: 0; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+.inq-chip span { display: flex; align-items: center; justify-content: center; min-height: 48px; border: 1px solid var(--inq-line); border-radius: 12px; background: #fff; font-size: 15px; font-weight: 600; color: var(--inq-ink); transition: background-color .15s, border-color .15s, color .15s; }
+.inq-chip:hover span { border-color: #000; }
+.inq-chip input:checked + span { background: #000; border-color: #000; color: #fff; }
+.inq-chip input:focus-visible + span { outline: 2px solid #000; outline-offset: 2px; }

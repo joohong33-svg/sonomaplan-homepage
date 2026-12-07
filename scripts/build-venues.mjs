@@ -143,6 +143,7 @@ const PAGES = {
       ["대관 시간", "3시간 — 예식 1시간 전부터 예식 후 2시간까지"],
       ["다이닝", "1층 갤러리홀 웨딩 뷔페, 보증 인원 100명"],
     ],
+    form: true, // Location 오른쪽에 상담신청 폼
     address: "부산 해운대구 동백로 52 (우동 747-7)",
     mapQuery: "부산 해운대구 동백로 52 더베이101",
     directions: [
@@ -155,6 +156,14 @@ const PAGES = {
 
 const arrowL = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
 const arrowR = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+
+// 상담신청 폼은 contact.html 의 것을 그대로 가져다 쓴다 (항목을 고칠 땐 contact.html 을 고치고 다시 빌드)
+const INQUIRY_PANEL = (() => {
+  const $c = cheerio.load(fs.readFileSync("contact.html", "utf8"), { decodeEntities: false });
+  const panel = $c(".inq-panel").first();
+  if (!panel.length) throw new Error("contact.html 에서 상담신청 폼(.inq-panel)을 찾지 못했습니다");
+  return $c.html(panel);
+})();
 
 function body(key) {
   const p = PAGES[key];
@@ -214,7 +223,8 @@ ${galleries}
 
   <section class="vn-location" aria-label="오시는 길">
     <h3 class="vn-sec-title">Location</h3>
-    <div class="vn-loc-wrap">
+    <div class="vn-loc-wrap${p.form ? " has-form" : ""}">${p.form ? `
+      <div class="vn-loc-main">` : ""}
       <div class="vn-map"><iframe src="${mapSrc}" title="${esc(p.heroKo)} 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
       <div class="vn-loc-info">
         <p class="vn-addr">${esc(p.address)}</p>
@@ -226,13 +236,15 @@ ${galleries}
           <a href="https://map.naver.com/p/search/${encodeURIComponent(p.mapQuery)}" target="_blank" rel="noopener">네이버 지도</a>
           <a href="https://map.kakao.com/?q=${encodeURIComponent(p.mapQuery)}" target="_blank" rel="noopener">카카오맵</a>
         </div>
+      </div>${p.form ? `
       </div>
+      <div class="vn-inq" id="inquiry">${INQUIRY_PANEL}</div>` : ""}
     </div>
   </section>
 
   <section class="vn-cta">
     <p class="vn-cta-text">원하시는 날짜와 예식 형태를 남겨주시면<br>담당 플래너가 맞춤 견적과 함께 안내해 드립니다.</p>
-    <a class="vn-cta-btn" href="contact#inquiry">상담 신청하기</a>
+    <a class="vn-cta-btn" href="${p.form ? "#inquiry" : "contact#inquiry"}">상담 신청하기</a>
   </section>
 </div>
 `;

@@ -132,3 +132,19 @@
   .vn-tab-sub { min-width: 0; padding: 1px 8px; font-size: 10.5px; white-space: nowrap; }
 }
 @media (max-width: 360px) { .vn-tab-name { font-size: 12.5px; } .vn-tab-sub { font-size: 10px; padding: 1px 5px; } }
+
+/* Location 오른쪽 상담신청 폼 (더베이101) — 폼 모양은 custom.css 의 .inq-* 를 그대로 사용 */
+.vn-inq {
+  --inq-rose: #c8102e; --inq-night: #16151b; --inq-ink: #1b1a1f; --inq-ink-soft: #5a5862; --inq-line: #e9e5e7; --inq-sand: #f6f4f5;
+  min-width: 0; scroll-margin-top: 90px;
+  font-family: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+.vn-loc-wrap.has-form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.vn-loc-main { min-width: 0; }
+.vn-loc-main .vn-loc-info { margin-top: 28px; }
+.vn-inq .inq-panel { position: sticky; top: 96px; }
+.vn-inq .inq-head-desc { margin-top: 8px !important; }
+@media (max-width: 1023px) {
+  .vn-loc-wrap.has-form { grid-template-columns: 1fr; gap: 40px; }
+  .vn-inq .inq-panel { position: static; }
+}
