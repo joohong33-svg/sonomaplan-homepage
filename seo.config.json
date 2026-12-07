@@ -9,7 +9,8 @@
   "keywords": "부산 웨딩플래너, 부산 웨딩컨설팅, 호텔웨딩, 스몰웨딩, 프라이빗웨딩, 부산 호텔웨딩, 웨딩 컨설팅, 소노마플랜, Sonoma Plan",
   "analytics": {
     "_comment": "GA4 웹 스트림의 Google 태그 ID(관리 > 데이터 스트림 > 태그 안내 보기 > 직접 설치). 측정 ID G-LH4B9D1MG8 이 아님. 비우면 태그를 넣지 않습니다.",
-    "googleTag": "G-P2GG3F38SM"
+    "googleTag": "G-P2GG3F38SM",
+    "metaPixel": "186235488590938"
   },
   "verification": {
     "_comment": "네이버 서치어드바이저·구글 서치콘솔에서 'HTML 태그' 방식으로 받은 content 값을 배열에 추가하세요. 기존 값은 sonomaplan.com 도메인용입니다.",

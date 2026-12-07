@@ -149,15 +149,19 @@
     });
   });
 
-  /* ---------- GA4 전환 이벤트 ---------- */
+  /* ---------- GA4·메타 픽셀 전환 이벤트 ---------- */
   // gtag 는 <head> 의 GA4 태그(scripts/seo.mjs 가 넣음)가 정의합니다.
   function track(name, params) {
     try { if (typeof window.gtag === "function") window.gtag("event", name, params || {}); } catch (err) {}
   }
+  // 메타 픽셀 표준 이벤트 (fbq 는 <head> 의 픽셀 기본 코드가 정의)
+  function fbTrack(name) {
+    try { if (typeof window.fbq === "function") window.fbq("track", name); } catch (err) {}
+  }
   // 카카오톡 문의: 카카오톡 채널 링크(pf.kakao.com) 클릭
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest('a[href*="pf.kakao.com"]');
-    if (a) track("kakao_inquiry", { link_url: a.href });
+    if (a) { track("kakao_inquiry", { link_url: a.href }); fbTrack("Contact"); }
   }, true);
 
   /* ---------- 문의 폼: 접수 서버(sonomaplan-api, Vercel)로 전송 → 저장 + 슬랙 #소노마플랜 알림 ---------- */
@@ -216,6 +220,7 @@
           form.reset();
           // 상담완료: 문의가 실제로 접수된 뒤에만 기록
           track("consult_complete", { form_location: location.pathname });
+          fbTrack("Lead");
           alert("문의가 접수되었습니다.\n확인 후 남겨주신 연락처로 빠르게 연락드리겠습니다.");
         })
         .catch(function (err) {

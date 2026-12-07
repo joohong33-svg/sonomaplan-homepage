@@ -44,6 +44,14 @@ const gaTag = GTAG ? [
   `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());</script>`,
 ].join("\n") : "";
 
+// 메타(페이스북) 픽셀 — seo.config.json 의 analytics.metaPixel 이 있을 때만. 메타 이벤트 관리자의 기본 코드와 동일
+const PIXEL = (cfg.analytics && cfg.analytics.metaPixel) || "";
+const pixelTag = PIXEL ? [
+  `<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init","${esc(PIXEL)}");fbq("track","PageView");</script>`,
+  `<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=${esc(PIXEL)}&amp;ev=PageView&amp;noscript=1"></noscript>`,
+].join("\n") : "";
+const trackTags = [gaTag, pixelTag].filter(Boolean).join("\n");
+
 function headBlock(page, $) {
   const url = abs(page.path);
   const lines = [
@@ -108,7 +116,7 @@ function headBlock(page, $) {
 
   const ld = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
   lines.push(`<script type="application/ld+json">${ld}</script>`);
-  if (gaTag) lines.push(gaTag);
+  if (trackTags) lines.push(trackTags);
   return "\n<!-- SEO:START (scripts/seo.mjs 가 생성) -->\n" + lines.join("\n") + "\n<!-- SEO:END -->\n";
 }
 
@@ -216,7 +224,7 @@ fs.writeFileSync(path.join(ROOT, "404.html"), `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>페이지를 찾을 수 없습니다 | ${esc(cfg.siteName)}</title>
 <meta name="robots" content="noindex">
-${gaTag}
+${trackTags}
 <link rel="icon" href="${abs(cfg.favicon)}">
 <style>
   body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:Pretendard,"Noto Sans KR",sans-serif;background:#fff;color:#222;text-align:center;padding:24px;box-sizing:border-box}
