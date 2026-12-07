@@ -240,11 +240,6 @@ ${galleries}
       <div class="vn-inq" id="inquiry">${INQUIRY_PANEL}</div>` : ""}
     </div>
   </section>
-
-  <section class="vn-cta">
-    <p class="vn-cta-text">원하시는 날짜와 예식 형태를 남겨주시면<br>담당 플래너가 맞춤 견적과 함께 안내해 드립니다.</p>
-    <a class="vn-cta-btn" href="${p.form ? "#inquiry" : "contact#inquiry"}">상담 신청하기</a>
-  </section>
 </div>
 `;
 }
