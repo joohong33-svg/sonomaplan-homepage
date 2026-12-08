@@ -348,3 +348,34 @@ html.sp-scrolled header.header .bgColor { background-color: rgba(255,255,255,.9)
 .inq-chip:hover span { border-color: #000; }
 .inq-chip input:checked + span { background: #000; border-color: #000; color: #fff; }
 .inq-chip input:focus-visible + span { outline: 2px solid #000; outline-offset: 2px; }
+
+/* ---------- 메인 Instagram 섹션 (scripts/instagram.mjs 가 index.html 에 넣음) ---------- */
+.sp-insta { background: #fff; padding: 0 0 160px; }
+.sp-insta-inner { max-width: 1920px; margin: 0 auto; padding: 0 27px; box-sizing: border-box; }
+.sp-insta-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 0 0 40px; }
+.sp-insta-head h2 { margin: 0; font-family: Pretendard, "Noto Sans KR", sans-serif; font-size: 40px; font-weight: 400; line-height: 1.2; color: #000; }
+.sp-insta-handle { font-family: Pretendard, "Noto Sans KR", sans-serif; font-size: 16px; color: #666; text-decoration: none; }
+.sp-insta-handle:hover { color: #000; }
+.sp-insta-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.sp-insta-grid li { margin: 0; padding: 0; }
+.sp-insta-grid a { display: block; position: relative; aspect-ratio: 1 / 1; overflow: hidden; background: #f2f2f2; }
+.sp-insta-grid img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease, opacity .3s ease; }
+.sp-insta-grid a:hover img, .sp-insta-grid a:focus-visible img { transform: scale(1.04); opacity: .85; }
+.sp-insta-more { display: flex; justify-content: center; margin-top: 48px; }
+.sp-insta-more a { display: inline-block; padding: 20px 60px; border: 1px solid #000; border-radius: 200px; background: #fff; color: #000; font-family: Pretendard, "Noto Sans KR", sans-serif; font-size: 20px; line-height: 1.6; text-decoration: none; transition: background .2s, color .2s; }
+.sp-insta-more a:hover { background: #000; color: #fff; }
+@media (max-width: 1023px) {
+  .sp-insta { padding-bottom: 100px; }
+  .sp-insta-grid { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .sp-insta-head h2 { font-size: 32px; }
+}
+@media (max-width: 767px) {
+  .sp-insta { padding-bottom: 72px; }
+  .sp-insta-inner { padding: 0 20px; }
+  .sp-insta-head { margin-bottom: 24px; }
+  .sp-insta-head h2 { font-size: 28px; }
+  .sp-insta-handle { font-size: 14px; }
+  .sp-insta-grid { gap: 3px; }
+  .sp-insta-more { margin-top: 32px; }
+  .sp-insta-more a { font-size: 16px; padding: 14px 40px; }
+}

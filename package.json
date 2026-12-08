@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "seo": "node scripts/seo.mjs",
-    "images": "node scripts/optimize-images.mjs"
+    "images": "node scripts/optimize-images.mjs",
+    "insta": "node scripts/instagram.mjs"
   },
   "devDependencies": {
     "cheerio": "1.0.0",
