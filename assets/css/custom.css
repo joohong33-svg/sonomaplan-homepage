@@ -387,3 +387,18 @@ html.sp-scrolled header.header .bgColor { background-color: rgba(255,255,255,.9)
   .sp-insta { padding-bottom: 24px; }
   [data-section-id="69c0c57f0b3a309c3ac95bc4"] { padding-bottom: 72px; }
 }
+
+/* 메인 Projects: 실제 진행 프로젝트 4개 (세로 3:4 포스터) — 휴대폰 2줄, 넓은 화면 한 줄에 4개 */
+div[data-block-id="69c0c57f0b3a309c3ac95bc1"] .grid { grid-template-columns: repeat(2, 1fr) !important; }
+@media (min-width: 1024px) {
+  div[data-block-id="69c0c57f0b3a309c3ac95bc1"] .grid { grid-template-columns: repeat(4, 1fr) !important; }
+}
+div[data-block-id="69c0c57f0b3a309c3ac95bc1"] .media img { object-fit: cover; }
+div[data-block-id="69c0c57f0b3a309c3ac95bc1"] .contents .description { font-size: 15px !important; line-height: 1.5; color: #666; margin-top: 4px; }
+@media (max-width: 767px) {
+  div[data-block-id="69c0c57f0b3a309c3ac95bc1"] .contents .description { font-size: 13px !important; }
+}
+
+/* 메뉴에서 Portfolio 숨김 (요청 시 다시 보이려면 이 블록만 지우면 됨) */
+.menu-item.menulevel1:has(> a[href="hotelwedding"]),
+.mobile_menu-item.menulevel1:has(> .menutext > a[href="hotelwedding"]) { display: none !important; }
