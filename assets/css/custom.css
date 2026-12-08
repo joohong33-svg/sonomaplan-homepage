@@ -379,3 +379,11 @@ html.sp-scrolled header.header .bgColor { background-color: rgba(255,255,255,.9)
   .sp-insta-more { margin-top: 32px; }
   .sp-insta-more a { font-size: 16px; padding: 14px 40px; }
 }
+
+/* 메인 전광판(Beyond the wedding day…)을 Instagram 아래 맨 끝으로 옮김: 바닥글과 간격 */
+.sp-insta { padding-bottom: 40px; }
+[data-section-id="69c0c57f0b3a309c3ac95bc4"] { padding-bottom: 140px; }
+@media (max-width: 767px) {
+  .sp-insta { padding-bottom: 24px; }
+  [data-section-id="69c0c57f0b3a309c3ac95bc4"] { padding-bottom: 72px; }
+}
