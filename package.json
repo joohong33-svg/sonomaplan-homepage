@@ -5,7 +5,8 @@
   "scripts": {
     "seo": "node scripts/seo.mjs",
     "images": "node scripts/optimize-images.mjs",
-    "insta": "node scripts/instagram.mjs"
+    "insta": "node scripts/instagram.mjs",
+    "marquee": "node scripts/marquee.mjs"
   },
   "devDependencies": {
     "cheerio": "1.0.0",
