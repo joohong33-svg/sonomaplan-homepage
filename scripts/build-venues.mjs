@@ -104,6 +104,7 @@ const PAGES = {
     ],
   },
   thebay101: {
+    formDesc: "1st Reservation · 15쌍 한정 오픈특가 적용", // 상담신청 폼 제목 아래 문구 (없으면 contact.html 문구 그대로)
     heroEn: "Wedding Above the Bay",
     heroKo: "더베이101 웨딩홀",
     video: "assets/venue/thebay101/hero.mp4",
@@ -237,7 +238,7 @@ ${galleries}
         </div>
       </div>${p.form ? `
       </div>
-      <div class="vn-inq" id="inquiry">${INQUIRY_PANEL}</div>` : ""}
+      <div class="vn-inq" id="inquiry">${p.formDesc ? INQUIRY_PANEL.replace(/(<p class="inq-head-desc">)[\s\S]*?(<\/p>)/, (_, a, b) => a + esc(p.formDesc) + b) : INQUIRY_PANEL}</div>` : ""}
     </div>
   </section>
 </div>
