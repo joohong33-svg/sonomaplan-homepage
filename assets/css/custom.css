@@ -399,3 +399,8 @@ div[data-block-id="69c0c57f0b3a309c3ac95bc1"] .contents .description { font-size
   div[data-block-id="69c0c57f0b3a309c3ac95bc1"] .contents .description { font-size: 13px !important; }
 }
 
+/* 메인 Projects 설명글: 휴대폰에서 문장 중간에 줄이 바뀌지 않게 (한 문장 = 한 줄) */
+@media (max-width: 767px) {
+  div[data-block-id="69c0c57f0b3a309c3ac95bbf"] .RichTextContents_rich-text-contents__C_vR8 { --font-size: min(16px, 4vw) !important; }
+  div[data-block-id="69c0c57f0b3a309c3ac95bbf"] p { white-space: nowrap; }
+}
