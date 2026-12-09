@@ -1,0 +1,73 @@
+/* 포트폴리오 페이지 (scripts/build-portfolio.mjs) */
+.pf-page {
+  --pf-ink: #1b1a1f;
+  --pf-soft: #6b6973;
+  --pf-line: #e6e3e5;
+  font-family: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  color: var(--pf-ink);
+  background: #fff;
+  word-break: keep-all;
+}
+.pf-page *, .pf-page *::before, .pf-page *::after { box-sizing: border-box; }
+.pf-page p, .pf-page h2, .pf-page h3, .pf-page ul, .pf-page figure { margin: 0; padding: 0; }
+
+.pf-hero { max-width: 1400px; margin: 0 auto; padding: 200px 27px 40px; text-align: center; }
+.pf-hero-en { font-size: 56px; font-weight: 300; letter-spacing: .02em; line-height: 1.1; }
+.pf-hero-ko { margin-top: 18px !important; font-size: 20px; font-weight: 500; }
+.pf-hero-text { margin-top: 10px !important; font-size: 15px; color: var(--pf-soft); }
+.pf-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 36px; }
+.pf-nav a { padding: 10px 20px; border: 1px solid var(--pf-line); border-radius: 999px; font-size: 14px; color: var(--pf-ink); text-decoration: none; transition: background .2s, color .2s; }
+.pf-nav a:hover { background: var(--pf-ink); color: #fff; }
+
+.pf-project { max-width: 1400px; margin: 0 auto; padding: 80px 27px 0; scroll-margin-top: 90px; }
+.pf-head { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 4px 24px; padding-bottom: 22px; margin-bottom: 24px; border-bottom: 1px solid var(--pf-line); }
+.pf-meta { grid-column: 1 / -1; font-size: 13px; letter-spacing: .08em; color: var(--pf-soft); }
+.pf-title { font-size: 32px; font-weight: 400; line-height: 1.25; }
+.pf-ko { grid-column: 1; font-size: 15px; color: var(--pf-soft); }
+.pf-credit { grid-column: 2; grid-row: 2 / span 2; align-self: end; font-size: 14px; color: var(--pf-soft); white-space: nowrap; }
+.pf-credit b { color: var(--pf-ink); font-weight: 600; }
+
+.pf-grid { list-style: none; columns: 4; column-gap: 10px; }
+.pf-grid li { break-inside: avoid; margin-bottom: 10px; }
+.pf-grid a { display: block; overflow: hidden; background: #f3f1f2; cursor: zoom-in; }
+.pf-grid img { display: block; width: 100%; height: auto; transition: transform .5s ease, opacity .3s; }
+.pf-grid a:hover img { transform: scale(1.03); }
+.pf-page > .pf-project:last-of-type { padding-bottom: 140px; }
+
+/* 크게 보기 */
+.pf-lightbox { position: fixed; inset: 0; z-index: 100000; display: flex; align-items: center; justify-content: center; background: rgba(12, 12, 14, .94); }
+.pf-lightbox[hidden] { display: none; }
+.pf-lb-fig { display: flex; flex-direction: column; align-items: center; max-width: calc(100vw - 160px); }
+.pf-lb-fig img { max-width: 100%; max-height: calc(100vh - 110px); object-fit: contain; user-select: none; }
+.pf-lb-fig figcaption { margin-top: 14px; font-size: 13px; color: rgba(255, 255, 255, .7); }
+.pf-lb-btn, .pf-lb-close { position: absolute; border: 0; background: none; color: #fff; cursor: pointer; opacity: .75; transition: opacity .2s; font-family: inherit; }
+.pf-lb-btn:hover, .pf-lb-close:hover { opacity: 1; }
+.pf-lb-btn { top: 50%; transform: translateY(-50%); width: 64px; height: 96px; font-size: 56px; line-height: 1; }
+.pf-lb-prev { left: 12px; }
+.pf-lb-next { right: 12px; }
+.pf-lb-close { top: 16px; right: 20px; font-size: 40px; line-height: 1; padding: 6px 10px; }
+
+@media (max-width: 1023px) {
+  .pf-grid { columns: 3; }
+}
+@media (max-width: 767px) {
+  .pf-hero { padding: 130px 20px 24px; }
+  .pf-hero-en { font-size: 38px; }
+  .pf-hero-ko { font-size: 17px; }
+  .pf-hero-text { font-size: 13px; }
+  .pf-nav { gap: 8px; margin-top: 26px; }
+  .pf-nav a { padding: 8px 14px; font-size: 13px; }
+  .pf-project { padding: 56px 12px 0; }
+  .pf-head { grid-template-columns: 1fr; padding-bottom: 16px; margin-bottom: 14px; }
+  .pf-title { font-size: 22px; }
+  .pf-ko { font-size: 13px; }
+  .pf-credit { grid-column: 1; grid-row: auto; margin-top: 6px !important; font-size: 13px; }
+  .pf-grid { columns: 2; column-gap: 6px; }
+  .pf-grid li { margin-bottom: 6px; }
+  .pf-page > .pf-project:last-of-type { padding-bottom: 72px; }
+  .pf-lb-fig { max-width: 100vw; }
+  .pf-lb-fig img { max-height: calc(100vh - 90px); }
+  .pf-lb-btn { width: 44px; font-size: 42px; }
+  .pf-lb-prev { left: 0; }
+  .pf-lb-next { right: 0; }
+}

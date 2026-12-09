@@ -399,6 +399,3 @@ div[data-block-id="69c0c57f0b3a309c3ac95bc1"] .contents .description { font-size
   div[data-block-id="69c0c57f0b3a309c3ac95bc1"] .contents .description { font-size: 13px !important; }
 }
 
-/* 메뉴에서 Portfolio 숨김 (요청 시 다시 보이려면 이 블록만 지우면 됨) */
-.menu-item.menulevel1:has(> a[href="hotelwedding"]),
-.mobile_menu-item.menulevel1:has(> .menutext > a[href="hotelwedding"]) { display: none !important; }

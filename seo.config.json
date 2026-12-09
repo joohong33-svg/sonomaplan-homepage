@@ -64,6 +64,16 @@
       "changefreq": "monthly"
     },
     {
+      "file": "portfolio.html",
+      "path": "/portfolio",
+      "title": "포트폴리오 | 소노마플랜",
+      "h1": "소노마플랜 포트폴리오",
+      "breadcrumb": "포트폴리오",
+      "description": "그랜드조선·웨스틴조선 부산 컨셉촬영, 스페이스원지 웨딩 이브닝 파티, 파크하얏트 부산 브라이덜 위크, 더베이101 웨딩 런칭까지. 소노마플랜이 직접 기획한 웨딩 프로젝트를 사진으로 소개합니다.",
+      "priority": "0.8",
+      "changefreq": "monthly"
+    },
+    {
       "file": "hotelwedding.html",
       "path": "/hotelwedding",
       "title": "호텔웨딩 포트폴리오 | 소노마플랜",
