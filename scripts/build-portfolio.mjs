@@ -10,8 +10,8 @@ const FOOTER_ID = "69c0c57f0b3a309c3ac95c84";
 const OVERLAY_ID = "6a4dc0b591ac94b33c571242";
 
 const PROJECTS = [
-  { key: "grand-josun", role: "", title: "Grand Josun Busan Concept Shoot", ko: "그랜드조선 부산 컨셉촬영", photo: "이경호" },
-  { key: "westin-josun", role: "", title: "The Westin Josun Busan Concept Shoot", ko: "웨스틴조선 부산 컨셉촬영", photo: "이경호" },
+  { key: "grand-josun", role: "", title: "Grand Josun Busan Wedding Photo", ko: "그랜드조선 부산 웨딩포토", photo: "이경호" },
+  { key: "westin-josun", role: "", title: "The Westin Josun Busan Wedding Photo", ko: "웨스틴조선 부산 웨딩포토", photo: "이경호" },
   { key: "spaceonez", role: "주최", title: "Wedding Evening Party · SpaceOnez", ko: "웨딩 이브닝 파티 · 스페이스원지", photo: "이경호" },
   { key: "park-hyatt", role: "주최", title: "Park Hyatt Busan 2026 Bridal Week", ko: "파크하얏트 부산 2026 브라이덜 위크", photo: "류무환" },
   { key: "thebay101", role: "", title: "The Bay101 Wedding Launching", ko: "마린시티 더베이101 웨딩 런칭", photo: "류무환" },
