@@ -8,7 +8,7 @@ A static clone of the Sonoma Plan homepage (https://sonomaplan.com/).
 |---|---|
 | `index.html` | Home |
 | `about.html` | About |
-| `hotelwedding.html` / `smallwedding.html` / `privatewedding.html` | Portfolio |
+| `portfolio.html` | Portfolio |
 | `venue_list01.html` / `thebay101.html` | Venue |
 | `contact.html` | Contact |
 

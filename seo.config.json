@@ -74,36 +74,6 @@
       "changefreq": "monthly"
     },
     {
-      "file": "hotelwedding.html",
-      "path": "/hotelwedding",
-      "title": "호텔웨딩 포트폴리오 | 소노마플랜",
-      "h1": "호텔웨딩 포트폴리오",
-      "breadcrumb": "호텔웨딩",
-      "description": "그랜드조선, 파크하얏트, 웨스틴조선, 아난티 앳 부산코브, 파라다이스, 롯데 시그니엘, 그랜드 윈덤 등 부산 주요 호텔에서 소노마플랜이 기획한 호텔웨딩 포트폴리오입니다.",
-      "priority": "0.8",
-      "changefreq": "monthly"
-    },
-    {
-      "file": "smallwedding.html",
-      "path": "/smallwedding",
-      "title": "스몰웨딩 포트폴리오 | 소노마플랜",
-      "h1": "스몰웨딩 포트폴리오",
-      "breadcrumb": "스몰웨딩",
-      "description": "파크하얏트, 웨스틴조선, 파라다이스, 롯데호텔 부산, 아난티, 그랜드 윈덤에서 진행한 소노마플랜의 부산 스몰웨딩 포트폴리오. 소규모 하객과 함께하는 품격 있는 예식을 만나보세요.",
-      "priority": "0.8",
-      "changefreq": "monthly"
-    },
-    {
-      "file": "privatewedding.html",
-      "path": "/privatewedding",
-      "title": "프라이빗 웨딩 포트폴리오 | 소노마플랜",
-      "h1": "프라이빗 웨딩 포트폴리오",
-      "breadcrumb": "프라이빗 웨딩",
-      "description": "프라이빗 공간에서 두 사람의 이야기를 담아 완성한 소노마플랜의 프라이빗 웨딩 포트폴리오입니다. 공간 연출부터 당일 운영까지 맞춤으로 기획합니다.",
-      "priority": "0.8",
-      "changefreq": "monthly"
-    },
-    {
       "file": "venue_list01.html",
       "path": "/venue_list01",
       "title": "해그리다 웨딩홀 | 소노마플랜 베뉴",
