@@ -64,6 +64,16 @@
       "changefreq": "monthly"
     },
     {
+      "file": "hotelwedding.html",
+      "path": "/hotelwedding",
+      "title": "부산 호텔웨딩 | 소노마플랜",
+      "h1": "부산 호텔웨딩",
+      "breadcrumb": "호텔웨딩",
+      "description": "그랜드조선, 웨스틴조선, 파크하얏트, 시그니엘, 파라다이스, 아난티 코브, 윈덤 그랜드까지. 부산 호텔웨딩을 경험으로 설계하는 플래너 소노마플랜입니다.",
+      "priority": "0.9",
+      "changefreq": "monthly"
+    },
+    {
       "file": "portfolio.html",
       "path": "/portfolio",
       "title": "포트폴리오 | 소노마플랜",

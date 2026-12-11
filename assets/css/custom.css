@@ -404,3 +404,53 @@ div[data-block-id="69c0c57f0b3a309c3ac95bc1"] .contents .description { font-size
   div[data-block-id="69c0c57f0b3a309c3ac95bbf"] .RichTextContents_rich-text-contents__C_vR8 { --font-size: min(16px, 4vw) !important; }
   div[data-block-id="69c0c57f0b3a309c3ac95bbf"] p { white-space: nowrap; }
 }
+
+/* ---------- 메인 Wedding 섹션 (scripts/home-wedding.mjs 가 index.html 에 넣음, About 다음) ---------- */
+.sp-wedding { background: #fff; padding: 160px 0 0; font-family: Pretendard, "Noto Sans KR", sans-serif; color: #000; word-break: keep-all; }
+.sp-wedding-inner { max-width: 1920px; margin: 0 auto; padding: 0 27px; box-sizing: border-box; }
+.sp-wedding-head h2 { margin: 0; font-size: 40px; font-weight: 400; line-height: 1.2; }
+.sp-wedding-lead { margin: 40px 0 0; font-size: 24px; font-weight: 500; line-height: 1.5; }
+.sp-wedding-desc { margin: 10px 0 0; font-size: 18px; line-height: 1.6; color: #000; }
+.sp-wedding-stats { list-style: none; margin: 48px 0 0; padding: 28px 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #e6e3e5; border-bottom: 1px solid #e6e3e5; }
+.sp-wedding-stats li { margin: 0; padding: 0 10px; text-align: center; border-left: 1px solid #e6e3e5; }
+.sp-wedding-stats li:first-child { border-left: 0; }
+.sp-wedding-stats b { display: block; font-size: 36px; font-weight: 300; line-height: 1.15; }
+.sp-wedding-stats small { margin-left: 2px; font-size: 16px; font-weight: 400; }
+.sp-wedding-stats span { display: block; margin-top: 6px; font-size: 14px; color: #6b6973; }
+.sp-wedding-cards { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.sp-wedding-cards li { margin: 0; padding: 0; }
+.sp-wedding-cards a { display: block; color: #000; text-decoration: none; }
+.sp-wedding-cards figure { margin: 0; overflow: hidden; background: #f2f2f2; }
+.sp-wedding-cards img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .6s ease; }
+.sp-wedding-cards a:hover img, .sp-wedding-cards a:focus-visible img { transform: scale(1.04); }
+.sp-wedding-ko { margin: 20px 0 0; font-size: 14px; color: #6b6973; }
+.sp-wedding-cards h3 { margin: 6px 0 0; font-size: 26px; font-weight: 400; line-height: 1.3; }
+.sp-wedding-line { margin: 10px 0 0; font-size: 16px; line-height: 1.6; color: #3d3b42; }
+.sp-wedding-more { display: flex; justify-content: center; margin-top: 64px; }
+.sp-wedding-more a { display: inline-block; padding: 20px 60px; border: 1px solid #000; border-radius: 200px; background: #fff; color: #000; font-size: 20px; line-height: 1.6; text-decoration: none; transition: background .2s, color .2s; }
+.sp-wedding-more a:hover { background: #000; color: #fff; }
+@media (max-width: 1023px) {
+  .sp-wedding { padding-top: 120px; }
+  .sp-wedding-head h2 { font-size: 32px; }
+  .sp-wedding-cards { gap: 12px; }
+  .sp-wedding-cards h3 { font-size: 20px; }
+  .sp-wedding-line { font-size: 14px; }
+}
+@media (max-width: 767px) {
+  .sp-wedding { padding-top: 80px; }
+  .sp-wedding-inner { padding: 0 20px; }
+  .sp-wedding-head h2 { font-size: 28px; }
+  .sp-wedding-lead { margin-top: 24px; font-size: 18px; }
+  .sp-wedding-desc { font-size: 14px; }
+  .sp-wedding-desc br { display: none; }
+  .sp-wedding-stats { grid-template-columns: repeat(2, 1fr); row-gap: 22px; margin-top: 32px; padding: 22px 0; }
+  .sp-wedding-stats li:nth-child(3) { border-left: 0; }
+  .sp-wedding-stats b { font-size: 28px; }
+  .sp-wedding-stats small { font-size: 14px; }
+  .sp-wedding-stats span { font-size: 12px; }
+  .sp-wedding-cards { grid-template-columns: 1fr; gap: 32px; margin-top: 36px; }
+  .sp-wedding-cards h3 { font-size: 22px; }
+  .sp-wedding-ko { margin-top: 14px; font-size: 13px; }
+  .sp-wedding-more { margin-top: 40px; }
+  .sp-wedding-more a { font-size: 16px; padding: 14px 40px; }
+}
