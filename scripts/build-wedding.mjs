@@ -150,7 +150,6 @@ ${head("Experience Makes the Difference", "경험이 만드는 차이", "보이�
 ${head("Busan Hotel Guide", "부산 호텔웨딩 가이드", "소노마플랜이 예식을 진행해 온 부산 주요 호텔입니다. 두 사람에게 맞는 호텔을 함께 고릅니다.")}
     <ul class="wd-cards wd-cards-hotel">${hotels.map(card).join("")}
     </ul>
-    ${credit("사진: 각 호텔 · 소노마플랜")}
   </section>
   <section class="wd-sec">
 ${head("With the Hotels", "호텔이 함께한 플래너", "호텔이 파트너로 고른 플래너가 예식을 맡습니다.")}
