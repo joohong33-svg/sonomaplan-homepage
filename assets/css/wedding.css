@@ -48,7 +48,7 @@
 .wd-cards { display: grid; gap: 28px 20px; }
 .wd-cards-3 { grid-template-columns: repeat(3, 1fr); }
 .wd-cards-4 { grid-template-columns: repeat(4, 1fr); }
-.wd-cards-hotel { grid-template-columns: repeat(4, 1fr); }
+.wd-cards-hotel { grid-template-columns: repeat(4, 1fr); row-gap: 56px; }
 .wd-card-link { display: block; height: 100%; }
 .wd-card-img { overflow: hidden; background: #f0eeef; }
 .wd-card-img img { aspect-ratio: 4 / 3; object-fit: cover; transition: transform .6s ease; }
@@ -144,6 +144,7 @@ a.wd-card-link:hover .wd-card-more { text-decoration: underline; text-underline-
   .wd-head-ko { font-size: 22px; }
   .wd-head-desc { font-size: 14px; }
   .wd-cards-3, .wd-cards-hotel { grid-template-columns: 1fr; }
+  .wd-cards-hotel { row-gap: 72px; }
   .wd-cards-4 { grid-template-columns: repeat(2, 1fr); gap: 22px 12px; }
   .wd-cards-4 .wd-card-name { font-size: 16px; }
   .wd-cards-4 .wd-card-line { font-size: 13px; }

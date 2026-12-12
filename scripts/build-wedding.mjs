@@ -299,7 +299,7 @@ for (const [file, fn] of PAGES) {
   html = html
     .replace(/<link rel="stylesheet" href="assets\/css\/(venue|portfolio)\.css[^"]*">\n?/g, "")
     .replace(/<script src="assets\/js\/(venue|portfolio)\.js[^"]*" defer><\/script>\n?/g, "");
-  if (!html.includes("assets/css/wedding.css")) html = html.replace("</head>", '<link rel="stylesheet" href="assets/css/wedding.css?v=1">\n</head>');
+  if (!html.includes("assets/css/wedding.css")) html = html.replace("</head>", '<link rel="stylesheet" href="assets/css/wedding.css?v=2">\n</head>');
   fs.writeFileSync(file, html);
   console.log("built", file, html.length);
 }
