@@ -18,7 +18,7 @@ const img = (key, alt, { big = false, eager = false } = {}) => {
 
 const TABS = [
   ["hotelwedding", "Hotel Wedding", "호텔웨딩"],
-  ["hallwedding", "Grand Hall Wedding", "웨딩홀 예식"],
+  ["hallwedding", "Hall Wedding", "웨딩홀 예식"],
   ["smallwedding", "Small Wedding", "스몰웨딩"],
 ];
 const LIVE = JSON.parse(fs.readFileSync("scripts/wedding-live.json", "utf8"));
@@ -89,7 +89,7 @@ const credit = (t) => `<p class="wd-credit">${t}</p>`;
 function hub() {
   const cards = [
     { href: "hotelwedding", img: "hotel-signiel", name: "Hotel Wedding", area: "호텔웨딩", line: "부산 주요 호텔 7곳의 예식을 경험으로 설계합니다.", more: "자세히 보기" },
-    { href: "hallwedding", img: "hall-thebay101", name: "Grand Hall Wedding", area: "웨딩홀 예식", line: "웨딩홀을 직접 운영해 본 팀이 홀 예식을 맡습니다.", more: "자세히 보기" },
+    { href: "hallwedding", img: "hall-thebay101", name: "Hall Wedding", area: "웨딩홀 예식", line: "웨딩홀을 직접 운영해 본 팀이 홀 예식을 맡습니다.", more: "자세히 보기" },
     { href: "smallwedding", img: "small-spaceonez", name: "Small Wedding", area: "스몰웨딩", line: "하객은 적게, 순간은 깊게. 작아도 호텔급 운영으로.", more: "자세히 보기" },
   ];
   return `

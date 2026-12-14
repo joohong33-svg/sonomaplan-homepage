@@ -9,7 +9,7 @@ const sizes = JSON.parse(fs.readFileSync("scripts/wedding-sizes.json", "utf8"));
 
 const CARDS = [
   { href: "hotelwedding", img: "hotel-hero", en: "Hotel Wedding", ko: "호텔웨딩", line: "부산 주요 호텔 7곳의 예식을 경험으로 설계합니다." },
-  { href: "hallwedding", img: "home-grandblanc", en: "Grand Hall Wedding", ko: "웨딩홀 예식", line: "웨딩홀을 직접 운영해 본 팀이 홀 예식을 맡습니다." },
+  { href: "hallwedding", img: "home-grandblanc", en: "Hall Wedding", ko: "웨딩홀 예식", line: "웨딩홀을 직접 운영해 본 팀이 홀 예식을 맡습니다." },
   { href: "smallwedding", img: "home-park-small", en: "Small Wedding", ko: "스몰웨딩", line: "하객은 적게, 순간은 깊게. 작아도 호텔급 운영으로." },
 ];
 
