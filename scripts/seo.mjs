@@ -111,6 +111,11 @@ function headBlock(page, $) {
     const a = $(el).find(".DescriptionText p").map((_, p) => $(p).text().replace(/\s+/g, " ").trim()).get().filter(Boolean).join(" ");
     if (q && a) faqs.push({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } });
   });
+  $(".wd-faq details").each((_, el) => {
+    const q = $(el).find("summary").text().replace(/\s+/g, " ").trim();
+    const a = $(el).find("p").text().replace(/\s+/g, " ").trim();
+    if (q && a) faqs.push({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } });
+  });
   // 같은 FAQ를 여러 페이지에 표시하지 않도록 faqSchema: true 인 페이지에만 넣음 (구글 가이드)
   if (faqs.length && page.faqSchema) graph.push({ "@type": "FAQPage", "@id": url + "#faq", mainEntity: faqs });
 
