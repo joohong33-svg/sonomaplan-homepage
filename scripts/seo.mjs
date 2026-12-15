@@ -76,8 +76,9 @@ function headBlock(page, $) {
     `<meta name="twitter:title" content="${esc(page.title)}">`,
     `<meta name="twitter:description" content="${esc(page.description)}">`,
     `<meta name="twitter:image" content="${abs(cfg.ogImage)}">`,
-    `<link rel="icon" href="${cfg.favicon}">`,
-    `<link rel="apple-touch-icon" href="${cfg.favicon}">`,
+    `<link rel="icon" href="${abs("/favicon.ico")}" sizes="48x48">`,
+    `<link rel="icon" type="image/png" href="${abs("/assets/images/favicon-192.png")}" sizes="192x192">`,
+    `<link rel="apple-touch-icon" href="${abs("/assets/images/apple-touch-icon.png")}">`,
     `<link rel="alternate" type="application/rss+xml" title="${esc(cfg.siteName)}" href="${abs("/rss.xml")}">`,
     `<link rel="sitemap" type="application/xml" href="${abs("/sitemap.xml")}">`,
   ];
@@ -230,7 +231,7 @@ fs.writeFileSync(path.join(ROOT, "404.html"), `<!DOCTYPE html>
 <title>페이지를 찾을 수 없습니다 | ${esc(cfg.siteName)}</title>
 <meta name="robots" content="noindex">
 ${trackTags}
-<link rel="icon" href="${abs(cfg.favicon)}">
+<link rel="icon" href="${abs("/favicon.ico")}" sizes="48x48">
 <style>
   body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:Pretendard,"Noto Sans KR",sans-serif;background:#fff;color:#222;text-align:center;padding:24px;box-sizing:border-box}
   h1{font-size:72px;margin:0 0 8px;font-weight:800}
