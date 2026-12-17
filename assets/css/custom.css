@@ -448,7 +448,7 @@ div[data-block-id="69c0c57f0b3a309c3ac95bc1"] .contents .description { font-size
   .sp-wedding-stats b { font-size: 28px; }
   .sp-wedding-stats small { font-size: 14px; }
   .sp-wedding-stats span { font-size: 12px; }
-  .sp-wedding-cards { grid-template-columns: 1fr; gap: 32px; margin-top: 36px; }
+  .sp-wedding-cards { grid-template-columns: 1fr; gap: 72px; margin-top: 36px; }
   .sp-wedding-cards h3 { font-size: 22px; }
   .sp-wedding-ko { margin-top: 14px; font-size: 13px; }
   .sp-wedding-more { margin-top: 40px; }
