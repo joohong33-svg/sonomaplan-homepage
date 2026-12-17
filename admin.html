@@ -58,6 +58,11 @@
   .src-onez { background: #efe8f4; color: #5e3b7a; }
   .spam { margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: #fdeaea; color: #c8102e; font-size: 11px; font-weight: 700; }
   .page { color: var(--soft); font-size: 13px; }
+  .ref b { display: block; font-size: 13px; white-space: nowrap; }
+  .ref small { display: block; margin-top: 2px; color: var(--soft); font-size: 12px; line-height: 1.5; }
+  .refsum { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; font-size: 13px; color: var(--soft); align-items: center; }
+  .refsum span { padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); }
+  .refsum span b { margin-left: 4px; color: var(--green); }
   .empty { padding: 60px 20px; text-align: center; color: var(--soft); }
   @media (max-width: 760px) {
     thead { display: none; }
@@ -96,9 +101,10 @@
     <button class="btn danger" id="del" type="button" disabled>선택 삭제</button>
     <span class="info" id="info"></span>
   </div>
+  <p class="refsum" id="refsum"></p>
   <div class="card">
     <table>
-      <thead><tr><th class="chk"><input type="checkbox" id="all" aria-label="전체 선택"></th><th>접수일시</th><th>구분</th><th>결혼예정일</th><th>이름</th><th>연락처</th><th>신청 페이지</th></tr></thead>
+      <thead><tr><th class="chk"><input type="checkbox" id="all" aria-label="전체 선택"></th><th>접수일시</th><th>구분</th><th>결혼예정일</th><th>이름</th><th>연락처</th><th>신청 페이지</th><th>유입경로</th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
   </div>
@@ -158,10 +164,15 @@
         '<td data-k="결혼예정일">' + esc(l.weddingPeriod || "-") + "</td>" +
         '<td data-k="이름"><strong>' + esc(l.name) + "</strong></td>" +
         '<td data-k="연락처"><a href="tel:' + esc(l.phone.replace(/\D/g, "")) + '">' + esc(l.phone) + "</a></td>" +
-        '<td class="page" data-k="페이지">' + esc(l.page) + "</td></tr>";
-    }).join("") : '<tr><td colspan="7" class="empty">아직 신청이 없습니다.</td></tr>';
+        '<td class="page" data-k="페이지">' + esc(l.page) + "</td>" +
+        '<td class="ref" data-k="유입경로">' + (l.refChannel ? "<b>" + esc(l.refChannel) + "</b>" + (l.refDetail ? "<small>" + esc(l.refDetail) + "</small>" : "") : '<span class="page">기록 없음</span>') + "</td></tr>";
+    }).join("") : '<tr><td colspan="8" class="empty">아직 신청이 없습니다.</td></tr>';
     $("all").checked = false;
     $("info").textContent = list.length + "건";
+    var cnt = {};
+    list.forEach(function (l) { var k = l.refChannel || "기록 없음"; cnt[k] = (cnt[k] || 0) + 1; });
+    var keys = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; });
+    $("refsum").innerHTML = list.length ? "유입경로 " + keys.map(function (k) { return "<span>" + esc(k) + "<b>" + cnt[k] + "</b></span>"; }).join("") : "";
     syncDel();
   }
   function picked() { return [].map.call(document.querySelectorAll(".pick:checked"), function (c) { return Number(c.value); }); }
@@ -189,8 +200,8 @@
     });
   });
   $("csv").addEventListener("click", function () {
-    var rows = [["접수일시", "구분", "결혼예정일", "이름", "연락처", "신청 페이지", "스팸 의심"]].concat(visible().map(function (l) {
-      return [fmt(l.createdAt), l.sourceLabel, l.weddingPeriod, l.name, l.phone, l.page, l.suspectedSpam ? "예" : ""];
+    var rows = [["접수일시", "구분", "결혼예정일", "이름", "연락처", "신청 페이지", "유입경로", "유입 상세", "첫 방문 페이지", "스팸 의심"]].concat(visible().map(function (l) {
+      return [fmt(l.createdAt), l.sourceLabel, l.weddingPeriod, l.name, l.phone, l.page, l.refChannel || "", l.refDetail || "", l.landing || "", l.suspectedSpam ? "예" : ""];
     }));
     var csv = "﻿" + rows.map(function (r) { return r.map(function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; }).join(","); }).join("\r\n");
     var a = document.createElement("a");

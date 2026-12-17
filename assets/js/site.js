@@ -164,6 +164,23 @@
     if (a) { track("kakao_inquiry", { link_url: a.href }); fbTrack("Contact"); }
   }, true);
 
+  /* ---------- 유입경로: 이번 방문의 첫 페이지에서 어디서 왔는지 기록 (상담신청과 함께 전송) ---------- */
+  var REF_KEY = "sp_referral";
+  function readReferral() { try { return JSON.parse(sessionStorage.getItem(REF_KEY) || "null"); } catch (err) { return null; } }
+  (function () {
+    if (readReferral()) return;
+    var q = new URLSearchParams(location.search), ref = "";
+    try { if (document.referrer && new URL(document.referrer).hostname.replace(/^www\./, "") !== location.hostname.replace(/^www\./, "")) ref = document.referrer; } catch (err) {}
+    var data = {
+      referrer: ref.slice(0, 300),
+      utmSource: q.get("utm_source") || "", utmMedium: q.get("utm_medium") || "",
+      utmCampaign: q.get("utm_campaign") || "", utmTerm: q.get("utm_term") || q.get("n_keyword") || q.get("n_query") || "",
+      click: q.get("n_media") || q.get("NaPm") ? "n_media" : q.get("gclid") ? "gclid" : q.get("fbclid") ? "fbclid" : "",
+      landing: location.pathname
+    };
+    try { sessionStorage.setItem(REF_KEY, JSON.stringify(data)); } catch (err) {}
+  })();
+
   /* ---------- 문의 폼: 접수 서버(sonomaplan-api, Vercel)로 전송 → 저장 + 슬랙 #소노마플랜 알림 ---------- */
   // 서버 코드는 비공개 저장소 joohong33-svg/sonomaplan-api 에 있습니다. 관리자 페이지: /admin
   var FORM_ENDPOINT = "https://sonomaplan-api.vercel.app/api/lead";
@@ -210,7 +227,8 @@
           phone: phone,
           agreePrivacy: true,
           page: document.title.split("|")[0].trim() + " (" + location.pathname + ")",
-          website: val("_honey")
+          website: val("_honey"),
+          referral: readReferral()
         })
       })
         .then(function (r) {
