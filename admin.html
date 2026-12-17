@@ -141,6 +141,7 @@
       leads = d.leads || [];
       $("login").hidden = true; $("app").hidden = false;
       render();
+      backfill();
     }).catch(function () { $("info").textContent = "서버에 연결하지 못했습니다. 잠시 후 새로고침해 주세요."; });
   }
   function visible() {
@@ -174,6 +175,37 @@
     var keys = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; });
     $("refsum").innerHTML = list.length ? "유입경로 " + keys.map(function (k) { return "<span>" + esc(k) + "<b>" + cnt[k] + "</b></span>"; }).join("") : "";
     syncDel();
+  }
+  /* 유입경로 기능 전(2026-12-17 이전) 신청: 구글 애널리틱스 상담완료(consult_complete) 기록과 접수 시각(한국 시간, 시 단위)으로 맞춰 한 번 채움.
+     같은 시간대 기록이 있는 신청에만, 비어 있을 때만 채웁니다 (서버가 이미 채워진 칸은 덮어쓰지 않음). */
+  var GA_BACKFILL = {
+    "2026120514": ["직접 방문", "(direct) / (none)"],
+    "2026120716": ["네이버 블로그·카페", "blog.naver.com / referral"],
+    "2026120815": ["직접 방문", "(direct) / (none)"],
+    "2026121008": ["네이버 검색", "m.search.naver.com / referral"],
+    "2026121013": ["네이버 광고", "naver / cpc · 캠페인: brand"],
+    "2026121022": ["인스타그램 광고", "ig / paid · 캠페인: 52632667294021"],
+    "2026121219": ["네이버 검색", "m.search.naver.com / referral"],
+    "2026121300": ["인스타그램 광고", "ig / paid · 캠페인: 52632667294021"],
+    "2026121611": ["네이버 검색", "naver / organic"],
+    "2026121619": ["인스타그램 광고", "ig / paid · 캠페인: 52632667294021"]
+  };
+  var backfilled = false;
+  function hourKey(iso) {
+    var p = {};
+    new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hourCycle: "h23" })
+      .formatToParts(new Date(iso)).forEach(function (x) { p[x.type] = x.value; });
+    return p.year + p.month + p.day + p.hour;
+  }
+  function backfill() {
+    if (backfilled) return;
+    backfilled = true;
+    var items = leads.filter(function (l) { return !l.refChannel && GA_BACKFILL[hourKey(l.createdAt)]; }).map(function (l) {
+      var g = GA_BACKFILL[hourKey(l.createdAt)];
+      return { id: l.id, channel: g[0], detail: "애널리틱스 기준: " + g[1] };
+    });
+    if (!items.length) return;
+    call({ action: "setRef", items: items }).then(function (d) { if (d.ok && d.updated) load(); });
   }
   function picked() { return [].map.call(document.querySelectorAll(".pick:checked"), function (c) { return Number(c.value); }); }
   function syncDel() { var n = picked().length; $("del").disabled = !n; $("del").textContent = n ? "선택 삭제 (" + n + ")" : "선택 삭제"; }
