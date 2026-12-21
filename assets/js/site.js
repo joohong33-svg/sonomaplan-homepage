@@ -158,10 +158,14 @@
   function fbTrack(name) {
     try { if (typeof window.fbq === "function") window.fbq("track", name); } catch (err) {}
   }
+  // 메타 픽셀 맞춤 이벤트 (광고관리자 열 맞춤설정 > 맞춤 이벤트에 이름 그대로 표시)
+  function fbCustom(name) {
+    try { if (typeof window.fbq === "function") window.fbq("trackCustom", name); } catch (err) {}
+  }
   // 카카오톡 문의: 카카오톡 채널 링크(pf.kakao.com) 클릭
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest('a[href*="pf.kakao.com"]');
-    if (a) { track("kakao_inquiry", { link_url: a.href }); fbTrack("Contact"); }
+    if (a) { track("kakao_inquiry", { link_url: a.href }); fbTrack("Contact"); fbCustom("KakaoInquiry"); }
   }, true);
 
   /* ---------- 유입경로: 이번 방문의 첫 페이지에서 어디서 왔는지 기록 (상담신청과 함께 전송) ---------- */
