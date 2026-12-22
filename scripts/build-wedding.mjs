@@ -75,8 +75,7 @@ const faq = (list) => `
 const cta = (title, text, type) => `
   <section class="wd-cta">
     <p class="wd-cta-en">Consultation</p>
-    <h3 class="wd-cta-title">${title}</h3>
-    <p class="wd-cta-text">${text}</p>
+    <h3 class="wd-cta-title">${title}</h3>${text ? `\n    <p class="wd-cta-text">${text}</p>` : ""}
     <div class="wd-cta-btns">
       <a class="wd-btn wd-btn-kakao" href="${KAKAO}" target="_blank" rel="noopener" data-wedding-type="${type}">카카오톡 상담</a>
       <a class="wd-btn" href="contact" data-wedding-type="${type}">상담 신청하기</a>
@@ -170,7 +169,7 @@ ${faq([
     ["하객 100명 이하로도 호텔에서 예식할 수 있나요?", "네, 작은 연회장을 갖춘 호텔이라면 가능합니다. 다만 호텔과 홀, 날짜마다 최소 보증 인원이 다릅니다. 예상 하객 수를 알려주시면 규모에 맞는 호텔을 찾아 드립니다."],
   ])}
   </section>
-${cta("원하는 날짜의 호텔 대안을 받아보세요", "예식 예정일과 예상 하객 수를 알려주시면, 가능한 호텔을 정리해 드립니다.", "hotel")}
+${cta("궁금한 것부터 편하게 물어보세요", "", "hotel")}
 </div>
 `;
 }
