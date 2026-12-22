@@ -151,7 +151,7 @@ ${head("Busan Hotel Guide", "부산 호텔웨딩 가이드", "소노마플랜이
     </ul>
   </section>
   <section class="wd-sec">
-${head("With the Hotels", "호텔이 함께한 플래너", "호텔이 파트너로 고른 플래너가 예식을 맡습니다.")}
+${head("With the Hotels", "호텔이 선택한 기업")}
     <ul class="wd-history">
       <li><time>2024.08</time><b>Grand Josun Busan Wedding Fair</b><span>그랜드조선 부산 웨딩페어 주최</span></li>
       <li><time>2025.12</time><b>Park Hyatt Busan 2026 Bridal Week</b><span>파크하얏트 부산 브라이덜 위크 주최</span></li>
